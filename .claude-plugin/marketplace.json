@@ -54,6 +54,17 @@
         "commits",
         "status"
       ]
+    },
+    {
+      "name": "proposal",
+      "source": "./plugins/proposal",
+      "description": "제안서의 기획부터 작성, 수정, 문서화까지 전 과정을 사용자와 함께 진행하고, 그 과정에서 받은 피드백을 기록해 이후의 작성 판단에 계속 반영한다. 주제만 받아 끝까지 만드는 방식도 지원한다",
+      "version": "0.1.0",
+      "keywords": [
+        "proposal",
+        "feedback",
+        "writing"
+      ]
     }
   ]
 }
