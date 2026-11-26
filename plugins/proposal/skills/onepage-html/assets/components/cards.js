@@ -16,6 +16,11 @@ define('본문_카드_강조_좌측바','강조','연한 바탕 + 좌측 강조 
 define('본문_카드_강조_숫자칩','강조','숫자 좌, 설명 우, 칩','card--navy on-navy card--split',
   p=>`<div class="split__num">${slot('큰 숫자','tx-num',p.num,[84])}</div><i class="split__rule"></i><div class="stack">${label(p.label)}${slot('지표 설명','tx-body',p.desc,2)}<div class="chip">${slot('상태 칩','ctr',p.chip,[70])}</div></div>`);
 
+/* 실적과 목표를 한 카드에 두되 성격을 나눠 보인다: 위는 확인된 숫자 하나와 출처, 아래는 '목표(안)' 표시를 단 목표 칸 */
+define('본문_카드_강조_실적목표','강조','실적 숫자 하나 + 목표(안) 칸 여러 개','card--navy on-navy',
+  p=>`${label(p.label)}<div class="fact">${slot('큰 숫자','tx-num',p.num,[30])}<div class="stack">${slot('지표 설명','tx-body',p.desc,2)}${slot('출처','tx-micro',p.src,[80])}</div></div>`
+    +(p.goals===false?'':`<div class="goals"><span class="goals__tag">${slot('목표 표시','',p.goalTag,[100])}</span>${many(p.goals,3).map(g=>`<div>${slot('목표 값','tx-item',g.n,[60])}${slot('목표 항목','tx-micro',g.t,[86])}</div>`).join('')}</div>`),true);
+
 define('본문_카드_강조_수치행','강조','다크 바탕 + 항목 ··· 수치 행','card--navy on-navy',
   p=>`${label(p.label)}<div class="statrows">${many(p.rows,2).map(r=>`<div>${slot('수치 항목','tx-body',r.t,[70])}<i class="statrows__dots"></i>${slot('수치','tx-stat',r.n,[60])}</div>`).join('')}</div>${slot('지표 설명','tx-body',p.desc,2)}`,true);
 
@@ -53,6 +58,12 @@ define('본문_이미지카드','이미지','대표 이미지 (제목 + 그림)'
   p=>label(p.label)+pic('본문_이미지카드_이미지',img(p)));
 define('본문_이미지카드_설명패널','이미지','대표 이미지 + 오른쪽 설명 패널','card--line imgcard',
   p=>`${label(p.label)}<div class="imgcard__row">${pic('본문_이미지카드_이미지',img(p))}<div class="imgcard__panel on-navy">${many(p.panel,4).map(r=>`<div>${slot('패널 제목','tx-item',r.t,[58])}${slot('패널 설명','tx-note',r.d,2)}</div>`).join('')}</div></div>`,true);
+
+/* ── 대화: 메신저 화면처럼 주고받는 말. side 가 없으면 첫 말부터 사람·AI 를 번갈아 놓는다.
+   말에 n(과 flow)을 주면 말풍선 모서리에 번호 줄기 표가 붙는다. 대화 창이 남는 높이를 가져간다 ── */
+define('본문_카드_대화_메신저','대화','메신저처럼 주고받는 말풍선','card--line',
+  p=>`${label(p.label)}<div class="chat">${many(p.msgs,5).map((m,i)=>{const me=m.side?m.side==='me':i%2===0;
+    return `<div class="chat__msg ${me?'is-me':'is-ai'}"><div class="chat__who">${m.n!==undefined&&OP.step?OP.step(m.n,m.flow||p.flow):''}${slot('화자','tx-micro',m.who,[24])}</div><div class="chat__bubble">${slot('말','tx-body',m.t,[92,56])}</div></div>`}).join('')}</div>${note('설명',p.note,false)}`,true);
 
 /* ── 표: 프레임과 표를 한 컴포넌트로 묶는다 (PPTX 는 표를 그룹에 넣을 수 없어 둘로 나뉘어 있었다)
    강조는 열 위치가 아니라 내용이 정한다.

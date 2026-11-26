@@ -161,6 +161,34 @@
 .statrows__dots{flex:1;border-bottom:1.2pt dotted rgba(208,215,232,.55);transform:translateY(-.3em);min-width:8pt}
 .tx-stat{flex:none;font-size:var(--fs-metric);font-weight:700;line-height:1.1;color:var(--c-amber)}
 .tx-stat.slot{--sk:rgba(239,176,42,.8);min-width:40pt}
+/* 실적 + 목표(안) */
+.fact{display:flex;align-items:center;gap:var(--s4)}
+.fact>.tx-num{flex:none;color:var(--c-amber)}
+.fact>.tx-num.slot{--sk:rgba(239,176,42,.8);min-width:56pt}
+.fact>.stack{flex:1;gap:var(--s1)}
+.on-navy .fact .tx-body{color:#fff}
+.on-navy .fact .tx-micro{color:var(--c-on-navy-label)}
+.card>.goals{flex:1 1 auto}
+.goals{display:flex;align-items:stretch;gap:var(--box-gap);border-top:.75pt solid rgba(255,255,255,.22);padding-top:var(--s3)}
+.goals__tag{flex:none;align-self:center;border:.75pt dashed var(--c-on-navy-label);border-radius:var(--r-box);padding:var(--s1) var(--s2);font-size:var(--fs-micro);font-weight:700;color:var(--c-on-navy-label);min-width:30pt;text-align:center}
+.goals>div{flex:1 1 0;min-width:0;background:rgba(255,255,255,.08);border-radius:var(--r-box);padding:var(--box-y) var(--s2);display:flex;flex-direction:column;justify-content:center;text-align:center;gap:.5pt}
+.goals .tx-item{color:var(--c-ice);font-size:var(--fs-body);line-height:var(--lh-tight)}
+.goals .tx-micro{color:var(--c-on-navy);line-height:var(--lh-tight)}
+.goals .slot{--sk:rgba(255,255,255,.4)}
+/* 대화: 사람은 오른쪽 진한 말풍선, AI 는 왼쪽 흰 말풍선 */
+.card>.chat{flex:1 1 auto;min-height:0}
+.chat{background:var(--c-tint);border-radius:var(--r-box);padding:var(--s3) var(--box-x);display:flex;flex-direction:column;gap:var(--s2);overflow:hidden}
+.chat__msg{display:flex;flex-direction:column;gap:.5pt;max-width:90%;min-width:0}
+.chat__msg.is-me{align-self:flex-end;align-items:flex-end}
+.chat__msg.is-ai{align-self:flex-start}
+.chat__who{display:flex;align-items:center;color:var(--c-muted);line-height:var(--lh-tight)}
+.chat__who>.step-no{font-size:var(--fs-micro)}
+.chat__bubble{padding:var(--s1) var(--box-x);border-radius:7pt;min-width:0}
+.chat .tx-body{font-size:var(--fs-cell);line-height:var(--lh-tight)}
+.is-ai .chat__bubble{background:#fff;border:.75pt solid var(--c-line);border-top-left-radius:1.5pt}
+.is-me .chat__bubble{background:var(--c-blue);color:#fff;border-top-right-radius:1.5pt}
+.is-me .chat__bubble .slot{--sk:rgba(255,255,255,.5)}
+
 /* 제목 + 설명 */
 .keydesc{display:flex;flex-direction:column;gap:var(--s3)}
 .keydesc .tx-item{font-size:var(--fs-head)}
