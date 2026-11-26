@@ -2,7 +2,7 @@
 (function(){
 const OP = window.OP = { comps:{}, order:[], forms:{}, contents:{}, versions:[], topic:'' };
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const rich = s => esc(String(s)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\^\^(.+?)\^\^/g,'<small>$1</small>').replace(/\n/g,'<br>')
+const rich = s => esc(String(s)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\^\^(.+?)\^\^/g,'<small>$1</small>').replace(/==(.+?)==/g,'<span class="tx-hl">$1</span>').replace(/\n/g,'<br>')
   .replace(/\[\[([^\]:]+)(?::([^\]]+))?\]\]/g,(_,n,f)=>OP.step?OP.step(n,f):n);   // [[1:흐름]] = 번호 줄기
 OP.esc = esc; OP.rich = rich;
 
@@ -52,7 +52,7 @@ OP.list = (items, {n=4, cls='tx-body', keyed=true, tag='li'}={}) => {
 };
 /* 그림: src 는 경로 또는 {src, pos(object-position), overlay(설명 층)} */
 OP.pic = (name, src, style='') => { const o = src && typeof src==='object' && !(src instanceof String) ? src : {src}; src = o.src; return src
-  ? `<div class="pic" data-pic="${esc(name)}" style="${style}"><img src="${esc(src)}" alt="${esc(name)}"${o.pos?` style="object-position:${esc(o.pos)}"`:''}>${OP.overlay?OP.overlay(o.overlay):''}</div>`
+  ? `<div class="pic" data-pic="${esc(name)}" style="${style}"><img src="${esc(src)}" alt="${esc(name)}"${o.pos||o.fit?` style="${o.pos?`object-position:${esc(o.pos)};`:''}${o.fit?`object-fit:${esc(o.fit)};`:''}"`:''}>${OP.overlay?OP.overlay(o.overlay):''}</div>`
   : `<div class="pic pic--empty" data-pic="${esc(name)}" style="${style}"><span class="pic__size"></span></div>`; };
 OP.many = (v,n) => v===undefined ? Array(n).fill({}) : typeof v==='number' ? Array(v).fill({}) : v;
 
@@ -61,7 +61,9 @@ OP.define = (name, group, desc, cls, body, isNew) => { OP.comps[name] = {name,gr
 OP.card = (name, p={}, style='') => {
   const c = OP.comps[name]; if (!c) throw new Error('없는 컴포넌트: '+name);
   OP.role = p.role || '';
-  return `<section class="card ${c.cls} ${p.cls||''}" data-name="${name}" style="${style}"><span class="name-tag">${name}${p.role?' — '+esc(p.role):''}</span>${c.body(p)}</section>`;
+  const sec = st => `<section class="card ${c.cls} ${p.cls||''}" data-name="${name}" style="${st}"><span class="name-tag">${name}${p.role?' — '+esc(p.role):''}</span>${c.body(p)}</section>`;
+  /* after: 카드 바로 아래의 작은 주석(출처·기준 등). 카드와 한 덩어리로 배치된다 */
+  return p.after ? `<div class="card-wrap" style="${style}">${sec('')}${OP.slot('카드 아래 주석','tx-after',p.after,false)}</div>` : sec(style);
 };
 
 /* 배치 크기: 없음 = 가로는 똑같이 나누고 세로는 남는 자리를 가져감 / 숫자 = 비율 / 'auto' = 내용만큼 / '120pt' = 고정

@@ -3,7 +3,7 @@
 const {slot,label,list,pic,many,define} = OP;
 const ul = (p,o) => `<ul class="list">${list(p.items,o)}</ul>`;
 const note = (n,v,d) => slot(n,'tx-note',v,d);
-const img = p => p.src ? {src:p.src, pos:p.pos, overlay:p.overlay} : undefined;   // 그림 한 장 + 설명 층
+const img = p => p.src ? {src:p.src, pos:p.pos, fit:p.fit, overlay:p.overlay} : undefined;   // 그림 한 장 + 설명 층
 
 /* ── 강조 ── */
 const numBody = p => `${label(p.label)}${slot('큰 숫자','tx-num',p.num,[34])}${slot('지표 설명','tx-body',p.desc,[46])}${note('부연 설명',p.note,2)}`;
@@ -16,6 +16,9 @@ define('본문_카드_강조_좌측바','강조','연한 바탕 + 좌측 강조 
 define('본문_카드_강조_숫자칩','강조','숫자 좌, 설명 우, 칩','card--navy on-navy card--split',
   p=>`<div class="split__num">${slot('큰 숫자','tx-num',p.num,[84])}</div><i class="split__rule"></i><div class="stack">${label(p.label)}${slot('지표 설명','tx-body',p.desc,2)}<div class="chip">${slot('상태 칩','ctr',p.chip,[70])}</div></div>`);
 
+define('본문_카드_강조_수치행','강조','다크 바탕 + 항목 ··· 수치 행','card--navy on-navy',
+  p=>`${label(p.label)}<div class="statrows">${many(p.rows,2).map(r=>`<div>${slot('수치 항목','tx-body',r.t,[70])}<i class="statrows__dots"></i>${slot('수치','tx-stat',r.n,[60])}</div>`).join('')}</div>${slot('지표 설명','tx-body',p.desc,2)}`,true);
+
 /* ── 요약 ── */
 define('본문_카드_요약_원본형','요약','연한 바탕 + 글머리','card--tint',p=>label(p.label)+ul(p));
 define('본문_카드_요약_라인불릿','요약','흰 바탕 + 테두리 + 글머리','card--line',p=>label(p.label)+ul(p));
@@ -26,9 +29,18 @@ define('본문_카드_요약_항목내용','요약','항목과 내용 여러 행
 define('본문_카드_요약_결론근거','요약','결론 한 문장 + 근거','card--tint',
   p=>`${label(p.label)}${slot('결론','tx-head',p.head,1)}<div class="rule"></div>${ul(p,{n:3,keyed:false})}`);
 
+define('본문_카드_요약_제목설명','요약','굵은 제목 + 설명 줄 여러 개','card--tint',
+  p=>`${label(p.label)}<div class="keydesc">${many(p.rows,3).map(r=>`<div>${slot('항목 제목','tx-item',r.t,[52])}${slot('설명','tx-body',r.d,1)}</div>`).join('')}</div>`,true);
+define('본문_카드_요약_구분칩','요약','구분 칩 + 한 줄 설명','card--line',
+  p=>`${label(p.label)}<div class="chiprows">${many(p.rows,4).map(r=>`<div><span class="chip-k tone-${OP.esc(r.tone||'cool')}">${slot('구분','',r.k,[80])}</span>${slot('내용','tx-body',r.d,1)}</div>`).join('')}</div>`,true);
+define('본문_카드_요약_가로칸','요약','세로선으로 나눈 가로 칸 (핵심어 + 짧은 설명)','card--line',
+  p=>`${label(p.label)}<div class="hcols">${many(p.cols,3).map(c=>`<div>${slot('핵심어','tx-item',c.t,[80])}${slot('보조 설명','tx-micro',c.d,[90])}</div>`).join('')}</div>`,true);
+
 /* ── 이미지 설명 ── */
 define('본문_카드_이미지_원본형','이미지','이미지 2 + 글머리 + 타일 2','card--line',
   p=>`${label(p.label)}<div class="pics">${[0,1].map(i=>`<figure>${pic('이미지 '+(i?'우':'좌'),(p.src||[])[i])}${slot('이미지 캡션','tx-cap',(p.caps||[])[i],[56])}</figure>`).join('')}</div><ul class="list">${list(p.items,{n:4,keyed:false})}</ul><div class="tiles">${many(p.tiles,2).map((t,i)=>`<div class="tile">${slot('타일 라벨','tx-tag',t.l,[40])}${slot('핵심어','tx-item',t.t,[76])}${slot('보조 설명','tx-micro',t.d,[94])}</div>`).join('')}</div>`);
+define('본문_카드_이미지_번호목록','이미지','사진 2 + 번호 목록(번호 줄기)','card--line',
+  p=>`${label(p.label)}<div class="pics pics--fit">${[0,1].map(i=>`<figure>${pic('이미지 '+(i?'우':'좌'),(p.src||[])[i]?{src:p.src[i],fit:'contain'}:undefined)}${slot('이미지 캡션','tx-cap',(p.caps||[])[i],[56])}</figure>`).join('')}</div><div class="numrows">${many(p.rows,3).map((r,i)=>`<div>${OP.step?OP.step(i+1,p.flow):''}<div class="numrows__body">${slot('항목 제목','tx-item',r.t,[42])}${note('설명',r.d,1)}</div></div>`).join('')}</div>`,true);
 define('본문_카드_이미지_1장설명','이미지','이미지 1장 + 글머리','card--line',
   p=>`${label(p.label)}${pic('이미지',img(p))}${slot('이미지 캡션','tx-cap',p.cap,false)}<ul class="list">${list(p.items,{n:3})}</ul>`);
 define('본문_카드_이미지_좌이미지','이미지','이미지 좌 + 글 우','card--line card--side',

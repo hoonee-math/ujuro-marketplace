@@ -25,6 +25,7 @@ const toMark = el => [...el.childNodes].map(n => {
   if (t === 'BR') return '\n';
   if (t === 'B' || t === 'STRONG') return `**${toMark(n)}**`;
   if (t === 'SMALL') return `^^${toMark(n)}^^`;
+  if (n.classList.contains('tx-hl')) return `==${toMark(n)}==`;
   if (t === 'DIV' || t === 'P') return '\n' + toMark(n);
   return toMark(n);
 }).join('').replace(/ /g, ' ').replace(/\*\*\*\*/g, '').replace(/\n+$/, '');

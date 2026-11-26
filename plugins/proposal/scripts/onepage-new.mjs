@@ -2,7 +2,7 @@
 // 사용: node onepage-new.mjs <대상 폴더> [--update-engine]
 //   처음: 엔진·양식 예시·빈 내용·버전 목록·「원페이지 편집.bat」을 모두 복사한다. 이미 있는 파일은 덮어쓰지 않는다.
 //   --update-engine: 엔진(core, components, viewer, tools, catalog.html, README.md)만 새 판으로 바꾼다. 양식·내용·버전·index.html 은 건드리지 않는다.
-import { cpSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';   // cpSync 는 한글 경로에서 기존 파일을 덮어쓸 때 프로세스가 죽는다(Node 24, Windows)
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,7 +24,7 @@ for (const rel of all) {
   const to = path.join(target, rel);
   if (update ? !isEngine : existsSync(to)) { if (existsSync(to)) kept.push(rel); continue; }
   mkdirSync(path.dirname(to), { recursive: true });
-  cpSync(path.join(src, rel), to);
+  copyFileSync(path.join(src, rel), to);
   copied.push(rel);
 }
 console.log(JSON.stringify({ target: path.resolve(target), mode: update ? 'update-engine' : 'new', copied, kept }, null, 1));

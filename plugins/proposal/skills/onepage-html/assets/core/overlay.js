@@ -17,7 +17,8 @@ const item = it => {
   switch (String(it.t)) {
     case 'ring':  return `<i class="ov-ring"${P} style="${pos(it.x,it.y)};width:${(it.r||5)*2}%;--c:${c}"></i>`;
     case 'dot':   return `<i class="ov-dot"${P} style="${pos(it.x,it.y)};--c:${c}"></i>`;
-    case 'tag':   return `<div class="ov-tag${it.dark?' ov-dark':''}${anchor}"${P} style="${pos(it.x,it.y)};${it.w?`width:${it.w}%;`:''}--c:${c}">`
+    case 'img':   return `<img class="ov-img${anchor}"${P} src="${esc(it.src)}" alt="${esc(it.alt||'')}" style="${pos(it.x,it.y)};width:${it.w||10}%">`;
+    case 'tag':   return `<div class="ov-tag${it.dark?' ov-dark':''}${it.look?' ov-'+esc(it.look):''}${anchor}"${P} style="${pos(it.x,it.y)};${it.w?`width:${it.w}%;`:''}--c:${c}">`
                        + `<b>${it.n!==undefined?OP.step(it.n,it.flow):''}${txt(it.title)}</b>${txt(it.desc)}</div>`;
     case 'step':  return `<div class="ov-step${anchor}"${P} style="${pos(it.x,it.y)};--c:${c}">${it.n!==undefined?OP.step(it.n,it.flow):''}${txt(it.text)}</div>`;
     case 'text':  return `<div class="ov-text${it.dark?' ov-dark':''}${anchor}"${P} style="${pos(it.x,it.y)}">${txt(it.text)}</div>`;
@@ -32,7 +33,9 @@ const lines = ov => {
   const ls = ov.filter(it=>String(it.t)==='line'); if (!ls.length) return '';
   return `<svg class="ov-lines" viewBox="0 0 100 100" preserveAspectRatio="none">${ls.map(l=>{
     const pts = (l.points || [l.from, l.to]).map(p=>p.join(',')).join(' ');
-    return `<polyline points="${pts}" style="--c:${col(l.flow)}" class="${l.dash?'is-dash':''}"/>`;}).join('')}</svg>`;
+    return `<polyline points="${pts}" style="--c:${col(l.flow)}" class="${l.dash?'is-dash':''}"/>`;}).join('')}</svg>`
+    + ls.filter(l=>l.arrow).map(l=>{ const p=(l.points||[l.from,l.to]), a=p[p.length-2], b=p[p.length-1];   // 화살촉: 방향은 그린 뒤 맞춘다
+      return `<i class="ov-head" data-d="${b[0]-a[0]},${b[1]-a[1]}" style="left:${b[0]}%;top:${b[1]}%;--c:${col(l.flow)}"></i>`; }).join('');
 };
 OP.overlay = ov => ov && ov.length ? `<div class="ov" aria-hidden="false">${lines(ov)}${ov.filter(it=>String(it.t)!=='line').map(item).join('')}</div>` : '';
 
@@ -42,9 +45,11 @@ OP.fitOverlay = root => root.querySelectorAll('.pic > .ov').forEach(ov=>{
   const fit = () => {
     if (!img.naturalWidth) return;
     const W = box.clientWidth, H = box.clientHeight, k = Math.max(W/img.naturalWidth, H/img.naturalHeight);
-    const w = img.naturalWidth*k, h = img.naturalHeight*k;
     const [px,py] = (getComputedStyle(img).objectPosition||'50% 50%').split(' ').map(v=>parseFloat(v)/100);
-    Object.assign(ov.style, { width:w+'px', height:h+'px', left:(W-w)*(isNaN(px)?.5:px)+'px', top:(H-h)*(isNaN(py)?.5:py)+'px' });
+    const fitC = getComputedStyle(img).objectFit === 'contain', kk = fitC ? Math.min(W/img.naturalWidth, H/img.naturalHeight) : k;
+    const ww = img.naturalWidth*kk, hh = img.naturalHeight*kk;
+    Object.assign(ov.style, { width:ww+'px', height:hh+'px', left:(W-ww)*(isNaN(px)?.5:px)+'px', top:(H-hh)*(isNaN(py)?.5:py)+'px' });
+    ov.querySelectorAll('.ov-head').forEach(hd=>{ const [dx,dy]=hd.dataset.d.split(',').map(Number); hd.style.transform=`translate(-100%,-50%) rotate(${Math.atan2(dy*hh,dx*ww)}rad)`; hd.style.transformOrigin='100% 50%'; });
   };
   if (img.complete) fit(); else img.addEventListener('load', fit, { once:true });
 });

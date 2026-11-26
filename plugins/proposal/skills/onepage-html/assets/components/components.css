@@ -153,3 +153,37 @@
 .mets--rule .tx-metric.slot{--sk:#F0B7A8}
 .mets--strip{gap:0}
 .mets--strip>.met{background:none;padding:0 var(--box-x)}
+
+/* 수치 행: 항목 ··· 수치 */
+.statrows{display:flex;flex-direction:column;gap:var(--s3)}
+.statrows>div{display:flex;align-items:baseline;gap:var(--s2)}
+.statrows .tx-body{flex:none;max-width:68%}
+.statrows__dots{flex:1;border-bottom:1.2pt dotted rgba(208,215,232,.55);transform:translateY(-.3em);min-width:8pt}
+.tx-stat{flex:none;font-size:var(--fs-metric);font-weight:700;line-height:1.1;color:var(--c-amber)}
+.tx-stat.slot{--sk:rgba(239,176,42,.8);min-width:40pt}
+/* 제목 + 설명 */
+.keydesc{display:flex;flex-direction:column;gap:var(--s3)}
+.keydesc .tx-item{font-size:var(--fs-head)}
+/* 구분 칩 */
+.chiprows{display:flex;flex-direction:column;gap:var(--s1)}
+.chiprows>div{display:flex;align-items:center;gap:var(--s3)}
+.chip-k{flex:0 0 36pt;border-radius:var(--r-box);padding:0 var(--s1);text-align:center;font-size:var(--fs-cell);font-weight:700;color:var(--c-navy);line-height:1.45}
+.chip-k .slot{--sk:rgba(14,27,51,.25)}
+.tone-amber{background:#F6C445}.tone-warm{background:var(--c-tint-warm)}.tone-cool{background:#DCE4F2}.tone-good{background:var(--c-tint-good)}
+/* 가로 칸 */
+.hcols{display:flex}
+.hcols>div{flex:1;min-width:0;padding:0 var(--s3);border-left:.75pt solid var(--c-line);display:flex;flex-direction:column;gap:var(--s1)}
+.hcols>div:first-child{border:0;padding-left:0}
+.hcols .tx-item{font-size:var(--fs-cell);white-space:nowrap}
+.hcols .tx-micro{white-space:nowrap}
+.hcols>div{flex:1 1 auto}
+
+/* 사진 + 번호 목록 */
+.pics--fit .pic{background:#fff;border:.75pt solid var(--c-hair)}
+.numrows{display:flex;flex-direction:column}
+.numrows>div{display:flex;align-items:flex-start;gap:var(--s2);padding:var(--s2) 0;border-top:.75pt solid var(--c-hair)}
+.numrows>div:first-child{border-top:0;padding-top:0}
+.numrows>div:last-child{padding-bottom:0}
+.numrows .step-no{margin-top:.15em;font-size:var(--fs-cell)}
+.numrows__body{flex:1;min-width:0;display:flex;flex-direction:column}
+.numrows .tx-item{color:var(--c-label)}

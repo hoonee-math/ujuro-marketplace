@@ -45,6 +45,10 @@ const G = {
   '요약 문구': ['표 전체를 요약하는 문구를 작성합니다'],
   '설명 박스': ['표를 읽는 방법이나 결론을 작성합니다'],
   '머리 칸': ['열 이름'],
+  '수치 항목': ['수치가 뜻하는 항목'],
+  '수치': ['00.0%'],
+  '구분': ['구분'],
+  '카드 아래 주석': ['※ 수치의 출처·기준'],
   '행 머리': ['구분'],
   '행 제목': ['구분'],
   '평가': ['우위'],
@@ -76,7 +80,7 @@ OP.fitGuide = root => root.querySelectorAll('[data-guide]').forEach(el=>{
   const n = +el.dataset.lines || 1, w = +el.dataset.w || 100, em = parseFloat(getComputedStyle(el).fontSize);
   const ok = () => {
     const segs = OP.lineBoxes(el), lines = segs.reduce((a,s)=>a+s.length,0);
-    if (lines > n) return false;
+    if (lines > n || el.scrollWidth > el.clientWidth + 1) return false;   // 줄 수를 넘거나 잘리면 짧은 문구로
     for (const sg of segs) if (sg.length>1 && OP.isTail(sg[sg.length-1].r-sg[sg.length-1].l, em, el.getBoundingClientRect().width)) return false;
     const last = segs[segs.length-1];
     if (n===1 && w<90) { const l=last[0]; if (l && l.r-l.l > el.clientWidth*(w/100)*1.25) return false; }

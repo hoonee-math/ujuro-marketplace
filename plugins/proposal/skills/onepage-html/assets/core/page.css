@@ -41,4 +41,9 @@
 .tx-num small{font-size:.54em}
 .tx-metric{font-size:var(--fs-metric);font-weight:700;line-height:1.15}
 .tx-em{font-size:7pt;font-style:italic;color:var(--c-label)}
+.tx-hl{color:var(--c-label)}
+.on-navy .tx-hl{color:var(--c-amber)}
+.tx-after{font-size:var(--fs-micro);color:var(--c-muted);padding:var(--s1) var(--s1) 0;line-height:var(--lh-tight)}
+.card-wrap{display:flex;flex-direction:column;min-height:0}
+.card-wrap>.card{flex:1 1 auto}
 .tx-tag{font-size:7pt;font-weight:700;color:var(--c-label)}
