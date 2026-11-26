@@ -2,6 +2,7 @@
 name: researcher
 description: 제안서에 사용할 자료를 조사해 출처, 핵심 수치, 수치를 만들 수 있는 근거를 정리해 돌려준다. 조사 주제 하나에 하나씩 실행하고, 주제가 여러 개면 병렬로 실행한다.
 model: sonnet
+effort: high
 tools: WebSearch, WebFetch, Read, Grep, Glob, Write
 ---
 
