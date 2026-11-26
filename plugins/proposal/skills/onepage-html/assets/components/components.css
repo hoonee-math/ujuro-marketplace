@@ -184,7 +184,7 @@
 .chat__who{display:flex;align-items:center;color:var(--c-muted);line-height:var(--lh-tight)}
 .chat__who>.step-no{font-size:var(--fs-micro)}
 .chat__bubble{padding:var(--s1) var(--box-x);border-radius:7pt;min-width:0}
-.chat .tx-body{font-size:var(--fs-cell);line-height:var(--lh-tight)}
+.chat .tx-body{line-height:var(--lh-tight)}
 .is-ai .chat__bubble{background:#fff;border:.75pt solid var(--c-line);border-top-left-radius:1.5pt}
 .is-me .chat__bubble{background:var(--c-blue);color:#fff;border-top-right-radius:1.5pt}
 .is-me .chat__bubble .slot{--sk:rgba(255,255,255,.5)}
