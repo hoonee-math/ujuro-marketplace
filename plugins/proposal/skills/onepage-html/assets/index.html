@@ -3,16 +3,16 @@
 <title>원페이지 제안서 양식</title>
 <link rel="stylesheet" href="core/tokens.css"><link rel="stylesheet" href="core/page.css">
 <link rel="stylesheet" href="core/skeleton.css"><link rel="stylesheet" href="components/components.css"><link rel="stylesheet" href="core/overlay.css">
-<link rel="stylesheet" href="viewer/viewer.css">
+<link rel="stylesheet" href="viewer/viewer.css"><link rel="stylesheet" href="viewer/editor.css">
 </head><body>
 <div class="stage"><div class="book"></div>
 <button class="edge edge--prev" aria-label="이전 버전" tabindex="-1"></button><button class="edge edge--next" aria-label="다음 버전" tabindex="-1"></button></div>
 <nav class="bar-ui" aria-label="버전 이동"><span id="topic"></span><button id="prev">이전</button><span id="tabs"></span><button id="next">다음</button><span class="sp"></span>
-<button id="names" aria-pressed="false" title="N 키">칸 이름</button><span class="seg" role="group" aria-label="보기 (T 키로 바꿈)"><button data-mode="sk" aria-pressed="true">스켈레톤</button><button data-mode="guide" aria-pressed="false">안내문</button><button data-mode="fill" aria-pressed="false">예시</button></span><a href="catalog.html">컴포넌트 목록</a><button id="print">인쇄·PDF</button></nav>
+<button id="names" aria-pressed="false" title="N 키">칸 이름</button><span class="seg" role="group" aria-label="보기 (T 키로 바꿈)"><button data-mode="sk" aria-pressed="true">스켈레톤</button><button data-mode="guide" aria-pressed="false">안내문</button><button data-mode="fill" aria-pressed="false">예시</button></span><a href="catalog.html">컴포넌트 목록</a><button id="print" title="지금 보는 장">인쇄·PDF</button><button id="printAll" title="모든 버전">전체 인쇄</button></nav>
 <script src="core/op.js"></script><script src="core/guide.js"></script><script src="core/overlay.js"></script><script src="components/cards.js"></script>
-<!-- 양식과 내용을 추가하면 여기에 한 줄씩 넣는다 -->
+<!-- 양식을 추가하면 여기에 한 줄 넣는다. 내용(contents/*.json)과 버전(versions.json)은 tools/serve.mjs 가 아래 두 파일로 묶는다 -->
 <script src="forms/01-basic.js"></script>
-<script src="contents/main.js"></script>
+<script src="contents/_all.js"></script>
 <script src="versions.js"></script>
-<script src="viewer/viewer.js"></script>
+<script src="viewer/viewer.js"></script><script src="viewer/editor.js"></script>
 </body></html>

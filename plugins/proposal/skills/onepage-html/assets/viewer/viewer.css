@@ -27,6 +27,9 @@ body{background:#C9D1DE;font-family:var(--font);overflow:hidden;display:flex;fle
   .stage{overflow:visible}
   .stage,.book,.sheet{position:static!important;transform:none!important;height:auto;width:auto}
   .sheet{visibility:visible!important;break-after:page}
+  body:not(.print-all) .sheet:not(.is-on){display:none}   /* 기본은 지금 보는 장만, 전체 인쇄는 모든 버전 */
+  body:not(.print-all) .sheet{break-after:auto}
+  .op-edit,.op-toast{display:none!important}
   .sheet:last-child{break-after:auto}
   .sheet>.page{position:relative!important;inset:auto;height:209.9mm;box-shadow:none}
 }

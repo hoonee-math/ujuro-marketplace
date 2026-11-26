@@ -1,0 +1,21 @@
+/* 편집기: 플로팅 버튼, 알림, 편집 중 표시 */
+.op-edit{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:3px;padding:5px;border-radius:8px;background:#0E1B33;
+  box-shadow:0 4px 16px rgba(14,27,51,.35);font:13px var(--font)}
+.op-edit button{font:inherit;color:#D0D7E8;background:none;border:1px solid transparent;border-radius:5px;padding:5px 8px;cursor:pointer;white-space:nowrap;text-align:center}
+.op-edit button:hover{background:rgba(255,255,255,.1)}
+.op-edit button:focus-visible{outline:2px solid #EFB02A;outline-offset:1px}
+.op-edit button:disabled{opacity:.35;cursor:default;background:none}
+.op-edit [aria-pressed=true]{background:#fff;color:#0E1B33}
+.op-edit .op-save{color:#fff;font-weight:700}
+.op-edit .op-save.is-dirty{background:#E8593C}
+.op-toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,8px);z-index:51;padding:8px 14px;border-radius:6px;background:#0E1B33;color:#fff;
+  font:13px var(--font);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.op-toast.is-on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.op-toast{transition:none}}
+
+/* 편집 중: 고칠 수 있는 글과 끌 수 있는 설명 층을 보이게 한다 */
+.op-editing .sheet.is-on [contenteditable=true]{outline:1px dashed rgba(46,107,214,.55);outline-offset:1px;cursor:text}
+.op-editing .sheet.is-on [contenteditable=true]:focus{outline:1.5px solid #2E6BD6;background:rgba(46,107,214,.06)}
+.op-editing .sheet.is-on .pic>.ov{pointer-events:none}
+.op-editing .sheet.is-on .ov>[data-path]{pointer-events:auto;cursor:move;outline:1px dashed rgba(232,89,60,.8);outline-offset:1px}
+.op-editing .sheet.is-on .ov [contenteditable=true]{cursor:text}

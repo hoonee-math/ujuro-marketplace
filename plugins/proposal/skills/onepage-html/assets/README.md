@@ -1,6 +1,10 @@
 # 원페이지 HTML 엔진
 
-A4 가로 한 장짜리 제안서를 재사용 컴포넌트로 만든다. 서버 없이 `index.html` 을 열면 된다. 인쇄·PDF 는 아래 막대의 버튼으로 한다.
+A4 가로 한 장짜리 제안서를 재사용 컴포넌트로 만든다.
+
+- **보기만:** `index.html` 을 더블클릭해 연다.
+- **고치기:** `원페이지 편집.bat` 을 더블클릭한다(Node.js 필요). localhost 로 열려 페이지에서 고치고 저장한다. 다른 곳(편집기, Claude)에서 JSON 을 고치면 열려 있는 페이지가 새로고침된다.
+- **인쇄·PDF:** 아래 막대의 「인쇄·PDF」는 지금 보는 장만, 「전체 인쇄」는 모든 버전을 인쇄한다. 버튼과 막대는 인쇄되지 않는다.
 
 ## 구조
 
@@ -14,23 +18,42 @@ A4 가로 한 장짜리 제안서를 재사용 컴포넌트로 만든다. 서버
 | `core/overlay.js` · `overlay.css` | 그림 위 설명 층, 번호 줄기 |
 | `components/` | 컴포넌트. 생김새는 `components.css`, 구조는 `cards.js`, 쓰는 자리는 `where.js` |
 | `forms/` | 양식. 어떤 컴포넌트를 어디에 놓는지만 적는다 |
-| `contents/` | 내용. 양식과 나눠 두어 같은 내용을 여러 양식에 얹는다 |
-| `versions.js` | 이 HTML 에 담을 버전 목록 (주제 하나 = 버전 여러 개) |
-| `viewer/` | 버전 이동, 보기 전환, 인쇄, 점검 모드 |
+| `contents/*.json` | 내용(원본). 양식과 나눠 두어 같은 내용을 여러 양식에 얹는다 |
+| `versions.json` | 이 HTML 에 담을 버전 목록(원본). 주제 하나 = 버전 여러 개 |
+| `contents/_all.js` · `versions.js` | 위 JSON 을 묶은 파일. 더블클릭으로 열 때 쓴다. 고치지 않는다(`tools/serve.mjs` 가 만든다) |
+| `viewer/` | 버전 이동, 보기 전환, 인쇄, 점검 모드, 편집기(`editor.js`) |
+| `tools/serve.mjs` | 편집 서버. `--build` 는 JSON 으로 묶음만 다시 만든다 |
 | `catalog.html` | 컴포넌트 목록과 쓰는 자리 |
 
-엔진(`core`, `components`, `viewer`, `catalog.html`)은 플러그인의 `scripts/onepage-new.mjs --update-engine` 으로 새 판을 받는다. 양식·내용·버전은 과제 폴더의 것이다.
+엔진(`core`, `components`, `viewer`, `tools`, `catalog.html`, 이 README)은 플러그인의 `scripts/onepage-new.mjs --update-engine` 으로 새 판을 받는다. 양식·내용·버전은 과제 폴더의 것이다.
+
+## 편집
+
+오른쪽 플로팅 버튼과 단축키로 고친다. 저장은 `원페이지 편집.bat` 으로 열었을 때만 된다.
+
+| 동작 | 방법 |
+|---|---|
+| 편집 켜기·끄기 | 「편집」 또는 E. 예시 보기로 바뀐다 |
+| 글 고치기 | 점선 칸을 눌러 고친다. Enter 확정, Shift+Enter 줄바꿈, Esc 취소. 굵게·번호 줄기 표시는 유지된다 |
+| 설명 층 옮기기 | 주황 점선 상자를 끈다(글자 말고 가장자리). 좌표(%)가 바뀐다 |
+| 되돌리기·다시 | Ctrl+Z · Ctrl+Y(Ctrl+Shift+Z). 글을 고치는 중에는 그 칸 안의 되돌리기 |
+| 저장 | 「저장」 또는 Ctrl+S. 저장하지 않은 수정이 있으면 버튼이 주황이 된다 |
+| 페이지 복제·삭제 | 지금 버전을 내용째 복사해 새 버전을 만든다 / 버전 목록에서 뺀다(내용 파일은 남는다) |
+| 버전 이름 | 아래 탭을 두 번 누른다 |
+
+내용이 아직 없는 칸(스켈레톤)과 양식(카드 배치)은 페이지에서 고치지 않는다. JSON 이나 양식 파일에 적는다.
 
 ## 버전
 
-```js
-OP.topic = '주제 이름';
-OP.startMode = 'guide';                       // 처음 보기: sk | guide | fill
-OP.version({ id:'v1', name:'기본형', form:'01', content:'main' });
-OP.version({ id:'v2', name:'효과 강조', form:'01', content:'b', loose:true });
+`versions.json`:
+
+```json
+{ "topic": "주제 이름", "startMode": "guide",
+  "versions": [ { "id": "v1", "name": "기본형", "form": "01", "content": "main" },
+                { "id": "v2", "name": "효과 강조", "form": "01", "content": "v2", "loose": true } ] }
 ```
 
-양식이나 내용 파일을 추가하면 `index.html` 에 스크립트를 한 줄씩 넣는다.
+`content` 는 `contents/<이름>.json` 이다. 양식 파일을 추가하면 `index.html` 에 스크립트를 한 줄 넣는다.
 
 ## 보기 세 가지
 
@@ -44,7 +67,7 @@ OP.version({ id:'v2', name:'효과 강조', form:'01', content:'b', loose:true }
 
 ## 내용
 
-`OP.content('main', { head:{…}, foot:{…}, problem:{…}, … })` 처럼 양식의 `id` 이름으로 적는다. 내용이 없는 칸은 스켈레톤·안내문으로 남는다.
+`contents/main.json` 에 `{ "head":{…}, "foot":{…}, "problem":{…} }` 처럼 양식의 `id` 이름으로 적는다. 내용이 없는 칸은 스켈레톤·안내문으로 남는다.
 
 | 값 | 결과 |
 |---|---|

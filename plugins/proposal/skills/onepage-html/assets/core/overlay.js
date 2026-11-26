@@ -6,34 +6,35 @@
 (function(){
 const OP = window.OP, esc = OP.esc;
 OP.FLOWS = { a:'#C8452B', b:'#1F6FD1', c:'#1F7A45' };   // 내용에 flows 가 없을 때의 기본색
-const col = f => f ? `var(--flow-${f.replace(/[^\w가-힣-]/g,'')},${OP.FLOWS[f]||'var(--c-label)'})` : 'var(--c-label)';
+const col = f => (f = f && String(f)) ? `var(--flow-${f.replace(/[^\w가-힣-]/g,'')},${OP.FLOWS[f]||'var(--c-label)'})` : 'var(--c-label)';
 OP.flowVars = flows => Object.entries(flows||{}).map(([k,v])=>`--flow-${k.replace(/[^\w가-힣-]/g,'')}:${v}`).join(';');
-OP.step = (n, flow) => `<i class="step-no" style="--c:${col(flow)}">${esc(n)}</i>`;
+OP.step = (n, flow) => `<i class="step-no" contenteditable="false" data-step="${esc(n)}${flow?':'+esc(flow):''}" style="--c:${col(flow)}">${esc(n)}</i>`;
 
 const pos = (x,y) => `left:${x}%;top:${y}%`;
 const item = it => {
-  const c = col(it.flow), r = OP.rich, anchor = it.anchor ? ` ov-at-${it.anchor}` : '';
-  switch (it.t) {
-    case 'ring':  return `<i class="ov-ring" style="${pos(it.x,it.y)};width:${(it.r||5)*2}%;--c:${c}"></i>`;
-    case 'dot':   return `<i class="ov-dot" style="${pos(it.x,it.y)};--c:${c}"></i>`;
-    case 'tag':   return `<div class="ov-tag${it.dark?' ov-dark':''}${anchor}" style="${pos(it.x,it.y)};${it.w?`width:${it.w}%;`:''}--c:${c}">`
-                       + `<b>${it.n!==undefined?OP.step(it.n,it.flow):''}${r(it.title||'')}</b>${it.desc?`<span>${r(it.desc)}</span>`:''}</div>`;
-    case 'step':  return `<div class="ov-step${anchor}" style="${pos(it.x,it.y)};--c:${c}">${it.n!==undefined?OP.step(it.n,it.flow):''}${r(it.text||'')}</div>`;
-    case 'text':  return `<div class="ov-text${it.dark?' ov-dark':''}${anchor}" style="${pos(it.x,it.y)}">${r(it.text||'')}</div>`;
-    case 'sym':   return `<i class="ov-sym" style="${pos(it.x,it.y)};--c:${c}">${esc(it.text||'+')}</i>`;
-    case 'inset': return `<figure class="ov-inset${anchor}" style="${pos(it.x,it.y)};width:${it.w||25}%">`
-                       + `${it.title?`<figcaption>${r(it.title)}</figcaption>`:''}<img src="${esc(it.src)}" alt="${esc(it.title||'')}" style="aspect-ratio:${it.ratio||'4/3'}"></figure>`;
+  const c = col(it.flow), anchor = it.anchor ? ` ov-at-${it.anchor}` : '', P = OP.pathAttr(it);
+  const txt = (v, tag='span') => v === undefined ? '' : `<${tag}${OP.pathAttr(v)}>${OP.rich(v)}</${tag}>`;   // 고칠 수 있는 글
+  switch (String(it.t)) {
+    case 'ring':  return `<i class="ov-ring"${P} style="${pos(it.x,it.y)};width:${(it.r||5)*2}%;--c:${c}"></i>`;
+    case 'dot':   return `<i class="ov-dot"${P} style="${pos(it.x,it.y)};--c:${c}"></i>`;
+    case 'tag':   return `<div class="ov-tag${it.dark?' ov-dark':''}${anchor}"${P} style="${pos(it.x,it.y)};${it.w?`width:${it.w}%;`:''}--c:${c}">`
+                       + `<b>${it.n!==undefined?OP.step(it.n,it.flow):''}${txt(it.title)}</b>${txt(it.desc)}</div>`;
+    case 'step':  return `<div class="ov-step${anchor}"${P} style="${pos(it.x,it.y)};--c:${c}">${it.n!==undefined?OP.step(it.n,it.flow):''}${txt(it.text)}</div>`;
+    case 'text':  return `<div class="ov-text${it.dark?' ov-dark':''}${anchor}"${P} style="${pos(it.x,it.y)}">${txt(it.text)}</div>`;
+    case 'sym':   return `<i class="ov-sym"${P} style="${pos(it.x,it.y)};--c:${c}">${esc(it.text||'+')}</i>`;
+    case 'inset': return `<figure class="ov-inset${anchor}"${P} style="${pos(it.x,it.y)};width:${it.w||25}%">`
+                       + `${txt(it.title,'figcaption')}<img src="${esc(it.src)}" alt="${esc(it.title||'')}" style="aspect-ratio:${it.ratio||'4/3'}"></figure>`;
     default: return '';
   }
 };
 /* 선은 SVG 한 장에 모은다. 이미지 % 좌표를 그대로 쓰고 굵기는 늘어나지 않게 한다 */
 const lines = ov => {
-  const ls = ov.filter(it=>it.t==='line'); if (!ls.length) return '';
+  const ls = ov.filter(it=>String(it.t)==='line'); if (!ls.length) return '';
   return `<svg class="ov-lines" viewBox="0 0 100 100" preserveAspectRatio="none">${ls.map(l=>{
     const pts = (l.points || [l.from, l.to]).map(p=>p.join(',')).join(' ');
     return `<polyline points="${pts}" style="--c:${col(l.flow)}" class="${l.dash?'is-dash':''}"/>`;}).join('')}</svg>`;
 };
-OP.overlay = ov => ov && ov.length ? `<div class="ov" aria-hidden="false">${lines(ov)}${ov.filter(it=>it.t!=='line').map(item).join('')}</div>` : '';
+OP.overlay = ov => ov && ov.length ? `<div class="ov" aria-hidden="false">${lines(ov)}${ov.filter(it=>String(it.t)!=='line').map(item).join('')}</div>` : '';
 
 /* 설명 층 상자를 이미지가 실제로 그려진 영역(object-fit:cover 로 잘린 영역)에 맞춘다 */
 OP.fitOverlay = root => root.querySelectorAll('.pic > .ov').forEach(ov=>{

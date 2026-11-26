@@ -52,9 +52,9 @@ define('본문_이미지카드_설명패널','이미지','대표 이미지 + 오
 const table = (p,o) => {
   const cols = p.cols||o.cols, sample = typeof p.rows==='number'||!p.rows;
   const rows = sample ? Array(p.rows||o.rows||4).fill(null) : p.rows, head = p.head||[];
-  const focus = p.focus!==undefined ? (typeof p.focus==='number' ? p.focus : head.indexOf(p.focus)) : sample&&!p.head ? o.focus : -1;
+  const focus = p.focus!==undefined ? (typeof p.focus==='number' ? p.focus : head.findIndex(h=>String(h)===String(p.focus))) : sample&&!p.head ? o.focus : -1;
   const cell = (r,c,raw) => {
-    const obj = raw&&typeof raw==='object', v = obj ? raw.v : raw;
+    const obj = raw&&typeof raw==='object'&&!(raw instanceof String), v = obj ? raw.v : raw;
     const cls=[]; if(c===focus)cls.push('is-focus'); if((o.num||[]).includes(c))cls.push('num');
     if(o.cellCls){const x=o.cellCls(r,c);x&&cls.push(x)}
     let s = slot(c===o.badge?'평가':c?'칸':'행 제목','',v,p.lines&&c>0?p.lines:[c?82:70]);

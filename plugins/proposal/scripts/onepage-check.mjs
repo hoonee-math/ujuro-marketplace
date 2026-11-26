@@ -21,8 +21,11 @@ const chrome = candidates.find((p) => p && existsSync(p));
 if (!chrome) { console.error('Chrome 을 찾지 못했다. CHROME_PATH 에 실행 파일 경로를 넣는다.'); process.exit(1); }
 
 const index = path.resolve(dir, 'index.html');
+const serve = path.resolve(dir, 'tools', 'serve.mjs');   // JSON 원본으로 묶음을 먼저 다시 만든다
+if (existsSync(serve)) execFileSync(process.execPath, [serve, '--build'], { stdio: 'ignore' });
 const ids = opt('versions') ? opt('versions').split(',')
-  : [...readFileSync(path.resolve(dir, 'versions.js'), 'utf8').matchAll(/OP\.version\(\s*\{\s*id\s*:\s*['"]([^'"]+)/g)].map((m) => m[1]);
+  : existsSync(path.resolve(dir, 'versions.json')) ? JSON.parse(readFileSync(path.resolve(dir, 'versions.json'), 'utf8')).versions.map((v) => v.id)
+  : [...readFileSync(path.resolve(dir, 'versions.js'), 'utf8').matchAll(/OP\.version\(\s*\{\s*"?id"?\s*:\s*['"]([^'"]+)/g)].map((m) => m[1]);
 const modes = opt('modes', 'sk,guide,fill').split(',');
 const out = path.resolve(opt('out', path.join(dir, '_check')));
 const shot = !args.includes('--no-shot');

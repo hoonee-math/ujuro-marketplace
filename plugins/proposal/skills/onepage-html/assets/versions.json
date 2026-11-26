@@ -1,0 +1,12 @@
+{
+  "topic": "주제 이름",
+  "startMode": "guide",
+  "versions": [
+    {
+      "id": "v1",
+      "name": "기본형",
+      "form": "01",
+      "content": "main"
+    }
+  ]
+}

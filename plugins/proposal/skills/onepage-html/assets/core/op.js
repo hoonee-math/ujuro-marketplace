@@ -2,18 +2,32 @@
 (function(){
 const OP = window.OP = { comps:{}, order:[], forms:{}, contents:{}, versions:[], topic:'' };
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\^\^(.+?)\^\^/g,'<small>$1</small>').replace(/\n/g,'<br>')
+const rich = s => esc(String(s)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\^\^(.+?)\^\^/g,'<small>$1</small>').replace(/\n/g,'<br>')
   .replace(/\[\[([^\]:]+)(?::([^\]]+))?\]\]/g,(_,n,f)=>OP.step?OP.step(n,f):n);   // [[1:흐름]] = 번호 줄기
 OP.esc = esc; OP.rich = rich;
 
 /* 칸 값: 글자열 = 실제 글 / 숫자 n = n줄 / [너비%…] = 줄마다 너비 / false = 칸 없음 / 없음 = 컴포넌트 기본값 */
 const widths = v => Array.isArray(v) ? v : Array.from({length:v},(_,i)=> i===v-1 ? (v===1?78:58) : [100,96,98][i%3]);
-OP.isText = v => typeof v === 'string';
+OP.isText = v => typeof v === 'string' || v instanceof String;
+/* 편집용 위치 추적: 예시 보기에서 내용 객체를 감싸, 글마다 JSON 의 어느 위치(예: why.items.2)에서 왔는지 남긴다.
+   글은 String 객체로 바뀌어 __path 를 갖는다. 비교할 때는 String(v) 로 푼다 */
+OP.track = (v, path) => {
+  if (typeof v === 'string') { const s = new String(v); s.__path = path; return s; }
+  if (!v || typeof v !== 'object' || v instanceof String) return v;
+  return new Proxy(v, { get(t, k) {
+    if (k === '__path') return path;
+    const x = t[k];
+    if (typeof k === 'symbol' || typeof x === 'function') return x;
+    return OP.track(x, path === '' ? String(k) : path + '.' + k);
+  } });
+};
+const pathAttr = v => v && v.__path !== undefined ? ` data-path="${esc(v.__path)}"` : '';
+OP.pathAttr = pathAttr;
 OP.slot = (name, cls, v, dflt=1) => {
   if (v === false) return '';
   if (v === undefined || v === null) v = dflt;
   if (v === false) return '';
-  if (OP.isText(v)) return `<div class="slot ${cls}" data-slot="${esc(name)}">${rich(v)}</div>`;
+  if (OP.isText(v)) return `<div class="slot ${cls}" data-slot="${esc(name)}"${pathAttr(v)}>${rich(v)}</div>`;
   const w = widths(v);
   if (OP.mode === 'guide') return `<div class="slot ${cls}" data-slot="${esc(name)}" data-guide="${esc(name)}" data-role="${esc(OP.role)}" data-lines="${w.length}" data-w="${w.length===1?w[0]:100}">${rich(OP.guideText(name)[0])}</div>`;
   return `<div class="slot ${cls}" data-slot="${esc(name)} · ${w.length}줄" data-empty>${w.map(x=>`<i class="sk" style="--w:${x}%"></i>`).join('')}</div>`;
@@ -27,7 +41,7 @@ OP.list = (items, {n=4, cls='tx-body', keyed=true, tag='li'}={}) => {
   if (typeof items === 'number') items = Array(items).fill(1);
   return items.map((it,i)=>{
     const nm = `항목 ${i+1}`;
-    if (OP.isText(it)) return `<${tag} class="slot ${cls}" data-slot="${nm}">${rich(it)}</${tag}>`;
+    if (OP.isText(it)) return `<${tag} class="slot ${cls}" data-slot="${nm}"${pathAttr(it)}>${rich(it)}</${tag}>`;
     if (OP.mode === 'guide') return `<${tag} class="slot ${cls}" data-slot="${nm}" data-guide="${nm}" data-keyed="${keyed?1:0}" data-lines="${it}">${rich(OP.guideText(nm,keyed)[0])}</${tag}>`;
     const key = [21,25,18,23][i%4], d = [60,52,64,56][i%4];
     const first = keyed ? `<span class="sk-line"><i class="sk sk--key" style="--w:${key}%"></i><i class="sk" style="--w:${it>1?100:d}%"></i></span>`
@@ -37,7 +51,7 @@ OP.list = (items, {n=4, cls='tx-body', keyed=true, tag='li'}={}) => {
   }).join('');
 };
 /* 그림: src 는 경로 또는 {src, pos(object-position), overlay(설명 층)} */
-OP.pic = (name, src, style='') => { const o = src && typeof src==='object' ? src : {src}; src = o.src; return src
+OP.pic = (name, src, style='') => { const o = src && typeof src==='object' && !(src instanceof String) ? src : {src}; src = o.src; return src
   ? `<div class="pic" data-pic="${esc(name)}" style="${style}"><img src="${esc(src)}" alt="${esc(name)}"${o.pos?` style="object-position:${esc(o.pos)}"`:''}>${OP.overlay?OP.overlay(o.overlay):''}</div>`
   : `<div class="pic pic--empty" data-pic="${esc(name)}" style="${style}"><span class="pic__size"></span></div>`; };
 OP.many = (v,n) => v===undefined ? Array(n).fill({}) : typeof v==='number' ? Array(v).fill({}) : v;
@@ -64,8 +78,8 @@ const lay = (n, fill, inRow) => {
 OP.renderPage = (ver, mode) => {
   const pg = OP.forms[ver.form]; if (!pg) throw new Error('없는 양식: '+ver.form);
   mode = mode===true ? 'fill' : mode||'sk'; OP.mode = mode; const filled = mode==='fill';
-  const f = filled && OP.contents[ver.content] || null, h = f&&f.head||{}, ft = f&&f.foot||{};
-  return `<article class="page ${ver.loose?'page--loose':''}" data-page="${ver.id}" style="${OP.flowVars?OP.flowVars(f&&f.flows):''}">
+  const f = filled && OP.contents[ver.content] ? OP.track(OP.contents[ver.content], '') : null, h = f&&f.head||{}, ft = f&&f.foot||{};
+  return `<article class="page ${ver.loose?'page--loose':''}" data-page="${ver.id}" data-content="${esc(ver.content)}" style="${OP.flowVars?OP.flowVars(f&&f.flows):''}">
 <header class="page-head"><div class="page-head__main">${OP.slot('헤더_키커(분류)','tx-kicker',h.kicker,[19])}${OP.slot('헤더_제목','tx-title',h.title,[66])}${OP.slot('헤더_부제','tx-sub',h.sub,[58])}</div>
 <div class="page-head__meta"><div><div class="tx-meta-label">과제 유형</div>${OP.slot('헤더_과제유형','tx-meta',h.type,[72])}</div><div><div class="tx-meta-label">핵심 목표</div>${OP.slot('헤더_핵심목표','tx-meta',h.goal,[84])}</div></div></header><div class="page-rule"></div>
 <main class="page-main">${lay(pg.main,f,true)}</main>

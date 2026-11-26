@@ -59,7 +59,7 @@
       "name": "proposal",
       "source": "./plugins/proposal",
       "description": "제안서의 기획부터 작성, 수정, 문서화까지 전 과정을 사용자와 함께 진행하고, 그 과정에서 받은 피드백을 기록해 이후의 작성 판단에 계속 반영한다. 묻지 않고 끝까지 만들거나 피드백을 반영해 고치는 방식도 지원한다. 한 장짜리 원페이지는 재사용 컴포넌트로 된 HTML 로 만든다",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "proposal",
         "feedback",
