@@ -146,7 +146,7 @@ OP.audit = (root=document) => {
         const p=e.closest('.pic').getBoundingClientRect(), r=e.getBoundingClientRect();
         return r.left<p.left-2||r.right>p.right+2||r.top<p.top-2||r.bottom>p.bottom+2;
       }).map(e=>(e.textContent||e.className).trim().slice(0,20));
-      const boxes=[...c.querySelectorAll('.pic>.ov>:is(.ov-tag,.ov-step,.ov-text,.ov-inset,.ov-sym)')];   // 설명끼리 가림
+      const boxes=[...c.querySelectorAll('.pic>.ov>:is(.ov-tag,.ov-step,.ov-text,.ov-inset,.ov-sym,.ov-panel)')];   // 설명끼리 가림
       boxes.forEach((e,i)=>boxes.slice(i+1).forEach(f=>{ const a=e.getBoundingClientRect(), b=f.getBoundingClientRect();
         if (Math.min(a.right,b.right)-Math.max(a.left,b.left)>2 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2)
           overlap.push('설명 층: '+e.textContent.trim().slice(0,12)+' / '+f.textContent.trim().slice(0,12)); }));

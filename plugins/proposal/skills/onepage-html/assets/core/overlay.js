@@ -23,6 +23,10 @@ const item = it => {
     case 'step':  return `<div class="ov-step${anchor}"${P} style="${pos(it.x,it.y)};--c:${c}">${it.n!==undefined?OP.step(it.n,it.flow):''}${txt(it.text)}</div>`;
     case 'text':  return `<div class="ov-text${it.dark?' ov-dark':''}${anchor}"${P} style="${pos(it.x,it.y)}">${txt(it.text)}</div>`;
     case 'sym':   return `<i class="ov-sym"${P} style="${pos(it.x,it.y)};--c:${c}">${esc(it.text||'+')}</i>`;
+    case 'frame': return `<i class="ov-frame"${P} style="${pos(it.x,it.y)};width:${it.w||20}%;height:${it.h||20}%;--c:${c}"></i>`;
+    case 'panel': return `<div class="ov-panel"${P} style="${pos(it.x,it.y)};width:${it.w||30}%;--c:${c};--tilt:${+it.tilt||0}deg"><div class="ov-panel__in">`
+                       + `${it.title!==undefined?`<b class="ov-panel__t">${it.n!==undefined?OP.step(it.n,it.flow):''}${txt(it.title)}</b>`:''}`
+                       + (it.rows||[]).map(r=>`<div class="ov-panel__r">${txt(r.k)}${r.badge?`<em>${txt(r.v)}</em>`:txt(r.v)}</div>`).join('') + `</div></div>`;
     case 'inset': return `<figure class="ov-inset${anchor}"${P} style="${pos(it.x,it.y)};width:${it.w||25}%">`
                        + `${txt(it.title,'figcaption')}<img src="${esc(it.src)}" alt="${esc(it.title||'')}" style="aspect-ratio:${it.ratio||'4/3'}"></figure>`;
     default: return '';

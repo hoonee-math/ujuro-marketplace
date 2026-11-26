@@ -40,3 +40,31 @@
 .ov-tag.ov-fill>b{color:#fff}
 .ov-tag.ov-fill .step-no{background:#fff;color:var(--c)}
 .ov-tag.ov-outline,.ov-tag.ov-fill{padding:var(--s1) var(--box-x)}
+
+/* HUD 모양: 글라스·AR 화면처럼 보여야 할 때. 흐름 색이 발광 색이다
+   - tag 에 look:'hud' → 모서리를 깎은 어두운 라벨. 제목 안 **굵게** 는 흐름 색 기울임(거리·값)
+   - frame → 실물 둘레의 모서리 괄호 / panel → 항목·값 줄이 있는 정보 패널, tilt 로 좌우 원근(도) */
+.ov-tag.ov-hud{background:none;box-shadow:none;border-radius:0;isolation:isolate;padding:3pt 10pt 3.5pt 9pt;color:#fff;
+  filter:drop-shadow(0 0 1.6pt var(--c)) drop-shadow(0 0 5pt color-mix(in srgb,var(--c) 45%,transparent))}
+.ov-tag.ov-hud::before,.ov-tag.ov-hud::after{content:'';position:absolute;clip-path:polygon(7pt 0,100% 0,100% calc(100% - 7pt),calc(100% - 7pt) 100%,0 100%,0 7pt)}
+.ov-tag.ov-hud::before{inset:0;background:var(--c);z-index:-2}
+.ov-tag.ov-hud::after{inset:1.1pt;background:linear-gradient(110deg,color-mix(in srgb,var(--c) 14%,#03121f) ,color-mix(in srgb,var(--c) 22%,#041a26));opacity:.94;z-index:-1}
+.ov-tag.ov-hud>b{color:#fff;font-size:calc(var(--fs-body)*1.08);letter-spacing:-.2pt}
+.ov-tag.ov-hud>b b{color:var(--c);font-style:italic;font-weight:800;margin-left:.15em}
+.ov-tag.ov-hud>span{color:#B9D3DA}
+.ov-frame{border:.6pt solid color-mix(in srgb,var(--c) 45%,transparent);filter:drop-shadow(0 0 2.5pt var(--c));
+  --k:10pt;--t:2pt;background:
+  linear-gradient(var(--c),var(--c)) 0 0/var(--k) var(--t) no-repeat,linear-gradient(var(--c),var(--c)) 0 0/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) 100% 0/var(--k) var(--t) no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) 0 100%/var(--k) var(--t) no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) 100% 100%/var(--k) var(--t) no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/var(--t) var(--k) no-repeat}
+.ov-panel{transform:perspective(420pt) rotateY(var(--tilt,0deg));transform-origin:0 50%;color:#fff}
+.ov-panel__in{border:1.2pt solid var(--c);border-radius:6pt;padding:var(--box-y) var(--box-x);display:flex;flex-direction:column;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,#071723),color-mix(in srgb,var(--c) 10%,#04121c));opacity:.95;
+  box-shadow:0 0 5pt var(--c),inset 0 0 6pt color-mix(in srgb,var(--c) 35%,transparent)}
+.ov-panel__t{display:flex;align-items:center;font-size:var(--fs-body);padding-bottom:2pt;margin-bottom:1pt;border-bottom:.7pt solid color-mix(in srgb,var(--c) 55%,transparent);white-space:nowrap}
+.ov-panel__r{display:grid;grid-template-columns:auto 1fr;gap:6pt;align-items:center;padding:1.2pt 0;border-bottom:.5pt solid rgba(255,255,255,.12);white-space:nowrap}
+.ov-panel__r:last-child{border-bottom:0}
+.ov-panel__r>span:first-child{color:#A9C4CC}
+.ov-panel__r>span:last-child,.ov-panel__r>em{font-weight:700;justify-self:start}
+.ov-panel__r>em{font-style:normal;background:var(--c);color:#04202A;border-radius:99pt;padding:0 6pt}
