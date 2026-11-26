@@ -1,0 +1,33 @@
+/* 번호 줄기: 글 속 번호 표 */
+.step-no{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;margin-right:.3em;border-radius:50%;
+  background:var(--c);color:#fff;font-style:normal;font-weight:700;font-size:.82em;line-height:1;vertical-align:.08em;flex:none}
+
+/* 설명 층: 이미지가 그려진 영역과 같은 크기. 좌표는 % */
+.pic>.ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;font-size:var(--fs-cell);line-height:var(--lh-tight)}
+.ov>*{position:absolute}
+.ov-lines{left:0;top:0;width:100%;height:100%;overflow:visible}
+.ov-lines polyline{fill:none;stroke:var(--c);stroke-width:1.6pt;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.ov-lines .is-dash{stroke-dasharray:3pt 2.5pt}
+.ov-ring{aspect-ratio:1;transform:translate(-50%,-50%);border:2.4pt solid var(--c);border-radius:50%}
+.ov-dot{width:7pt;height:7pt;transform:translate(-50%,-50%);border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5pt #fff}
+.ov-tag,.ov-step,.ov-text{max-width:60%}
+.ov-tag{background:rgba(255,255,255,.94);border-radius:var(--r-box);padding:var(--box-y) var(--box-x);box-shadow:0 1pt 3pt rgba(14,27,51,.25);
+  display:flex;flex-direction:column;gap:1pt;color:var(--c-ink)}
+.ov-tag>b{display:flex;align-items:center;font-size:var(--fs-body);color:var(--c-navy);white-space:nowrap}
+.ov-tag>span{color:var(--c-muted);white-space:nowrap}
+.ov-tag.ov-dark{background:rgba(14,27,51,.92);color:#fff}
+.ov-tag.ov-dark>b{color:#fff}
+.ov-tag.ov-dark>span{color:var(--c-on-navy)}
+.ov-step{display:flex;align-items:center;background:rgba(255,255,255,.94);border-radius:99pt;padding:2pt var(--box-x) 2pt 3pt;
+  font-weight:700;color:var(--c-navy);white-space:nowrap;box-shadow:0 1pt 3pt rgba(14,27,51,.25)}
+.ov-text{font-weight:700;color:#fff;text-shadow:0 0 3pt rgba(0,0,0,.75);white-space:nowrap}
+.ov-text.ov-dark{color:var(--c-navy);text-shadow:0 0 3pt #fff}
+.ov-sym{transform:translate(-50%,-50%);width:12pt;height:12pt;border-radius:50%;background:#fff;color:var(--c);font-style:normal;font-weight:700;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 1pt 3pt rgba(14,27,51,.25)}
+.ov-inset{margin:0;border:1.5pt solid #fff;background:#fff;box-shadow:0 1pt 4pt rgba(14,27,51,.3)}
+.ov-inset img{display:block;width:100%;object-fit:cover}
+.ov-inset figcaption{padding:1pt var(--box-x);font-weight:700;color:var(--c-navy);white-space:nowrap}
+/* 기준점: 기본은 상자의 왼쪽 위. tr = 오른쪽 위, c = 가운데, b = 가운데 아래 */
+.ov-at-tr{transform:translateX(-100%)}
+.ov-at-c{transform:translate(-50%,-50%)}
+.ov-at-b{transform:translate(-50%,-100%)}

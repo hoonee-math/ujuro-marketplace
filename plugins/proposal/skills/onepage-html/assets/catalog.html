@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원페이지 컴포넌트 목록</title>
+<link rel="stylesheet" href="core/tokens.css"><link rel="stylesheet" href="core/page.css">
+<link rel="stylesheet" href="core/skeleton.css"><link rel="stylesheet" href="components/components.css"><link rel="stylesheet" href="core/overlay.css">
+<link rel="stylesheet" href="viewer/viewer.css">
+</head><body class="catalog"><main><h1>컴포넌트 목록</h1><p><a href="index.html">양식으로 돌아가기</a></p><div id="out"></div></main>
+<script src="core/op.js"></script><script src="core/guide.js"></script><script src="core/overlay.js"></script><script src="components/cards.js"></script><script src="components/where.js"></script>
+<script>
+const by={};OP.order.forEach(n=>(by[OP.comps[n].group]??=[]).push(OP.comps[n]));
+const h=n=>/이미지_원본형|이미지_1장|이미지카드/.test(n)?'data-tall':/스트립4|4열구분/.test(n)?'data-low':'';
+document.getElementById('out').innerHTML=Object.entries(by).map(([g,cs])=>`<h2>${g} ${cs.length}종</h2><div class="grid">${cs.map(c=>`<figure><figcaption><b>${c.name}${c.isNew?' (새로 추가)':''}</b>${c.desc}${OP.where[c.name]?`<span class="where">쓰는 자리: ${OP.where[c.name]}</span>`:``}</figcaption><div class="shot" ${h(c.name)}>${OP.card(c.name)}</div></figure>`).join('')}</div>`).join('');
+OP.measure(document);
+</script></body></html>

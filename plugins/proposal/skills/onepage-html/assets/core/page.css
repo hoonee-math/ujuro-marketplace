@@ -1,0 +1,44 @@
+/* A4 가로 한 장: header / main / footer */
+*{box-sizing:border-box}
+.page{width:297mm;height:210mm;background:#fff;color:var(--c-ink);font-family:var(--font);
+  font-size:var(--fs-body);line-height:var(--lh-body);padding:var(--page-top) var(--page-x) var(--page-bottom);
+  display:flex;flex-direction:column;overflow:hidden;position:relative;word-break:keep-all;overflow-wrap:anywhere;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page-head{flex:none;display:flex;justify-content:space-between;gap:var(--s6);padding-bottom:var(--title-rule)}
+.page-head__main{flex:1;min-width:0}
+.page-head__main>.tx-title{margin-top:var(--kicker-gap)}
+.page-head__main>.tx-sub{white-space:pre-wrap;margin-top:var(--sub-gap)}
+.page-head__meta{flex:none;width:var(--meta-w);padding-right:var(--meta-inset);text-align:right;display:flex;flex-direction:column;gap:var(--meta-group)}
+.page-head__meta>div{display:flex;flex-direction:column;gap:var(--meta-gap)}
+.page-rule{flex:none;height:2pt;background:var(--c-navy)}
+.page-main{flex:1;min-height:0;display:flex;padding:var(--main-top) 0 var(--main-bottom)}
+.page-foot{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s6);border-top:.75pt solid var(--c-hair);padding-top:var(--foot-rule)}
+.page-foot>:first-child{flex:1}
+.page-foot>:last-child{width:var(--doc-w);text-align:right}
+
+/* 배치: row / col 을 겹쳐 카드 구성을 만든다 */
+.lay{display:flex;gap:var(--card-gap);min-width:0;min-height:0}
+.lay--row{flex-direction:row}
+.lay--col{flex-direction:column}
+.lay>*{min-width:0;min-height:0}
+
+/* 글자 역할 */
+.tx-kicker{font-size:var(--fs-kicker);font-weight:700;color:var(--c-accent);line-height:var(--lh-tight)}
+.tx-title{font-size:var(--fs-title);font-weight:700;color:#000;line-height:var(--lh-tight)}
+.tx-sub{white-space:pre-wrap;font-size:var(--fs-sub);color:var(--c-muted);line-height:var(--lh-tight)}
+.tx-meta-label{font-size:var(--fs-cell);font-weight:700;color:#000;line-height:calc(var(--fs-kicker)*var(--lh-tight))}
+.tx-meta{font-size:var(--fs-meta);color:var(--c-muted);line-height:var(--lh-tight)}
+.tx-foot{font-size:var(--fs-foot);font-weight:700;font-style:italic;color:var(--c-accent);line-height:var(--lh-tight)}
+.tx-doc{font-size:var(--fs-small);color:var(--c-muted);line-height:var(--lh-tight)}
+.tx-label{font-size:var(--fs-label);font-weight:700;color:var(--c-label);letter-spacing:.5pt;line-height:var(--lh-tight)}
+.tx-head{font-size:var(--fs-head);font-weight:700;color:var(--c-navy)}
+.tx-item{font-weight:700;color:var(--c-navy)}
+.tx-body{font-size:var(--fs-body)}
+.tx-note{font-size:var(--fs-body);color:var(--c-muted)}
+.tx-cap{font-size:var(--fs-cell);color:var(--c-muted);text-align:center;line-height:var(--lh-tight)}
+.tx-micro{font-size:var(--fs-micro);color:var(--c-muted)}
+.tx-num{font-size:var(--fs-num);font-weight:700;line-height:1.1}
+.tx-num small{font-size:.54em}
+.tx-metric{font-size:var(--fs-metric);font-weight:700;line-height:1.15}
+.tx-em{font-size:7pt;font-style:italic;color:var(--c-label)}
+.tx-tag{font-size:7pt;font-weight:700;color:var(--c-label)}
