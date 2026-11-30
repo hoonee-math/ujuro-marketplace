@@ -23,6 +23,7 @@
 .list>li::before{content:"";position:absolute;left:.5pt;top:calc(.5lh - 2pt);border:2pt solid transparent;border-left:3pt solid var(--c-label);border-right:0}
 .list b{color:var(--c-navy)}
 .small .tx-body,.small .tx-note{font-size:var(--fs-small)}
+.small .step-box .tx-item{font-size:var(--fs-cell);white-space:nowrap}   /* 작은 글씨 카드의 단계 상자 제목 */
 
 /* 강조 */
 .card--bar{padding-left:calc(var(--card-x) + var(--s2))}
