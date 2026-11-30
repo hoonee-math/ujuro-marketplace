@@ -107,3 +107,5 @@
 .ov-chat__sep::before,.ov-chat__sep::after{content:"";flex:1;border-top:.75pt dashed var(--c-line)}
 .ov-chat__m.is-voice.is-ai{border-style:dashed}
 .ov-chat__m.is-voice.is-me{background:#3F5A86}
+/* inset 없이 떨어뜨려 둔 띠: 네 모서리를 둥글게, 왼쪽 안쪽 여백 */
+.ov-band--free{border-radius:6pt;padding-left:var(--s3)}
