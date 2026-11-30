@@ -19,6 +19,42 @@ $data = Get-Content -Raw -Encoding UTF8 $Json | ConvertFrom-Json
 function RGBi([string]$hex) { $h = $hex.TrimStart('#'); [int]('0x' + $h.Substring(0,2)) + 256 * [int]('0x' + $h.Substring(2,2)) + 65536 * [int]('0x' + $h.Substring(4,2)) }
 $FONT = 'Arial'; $FONT_KO = '맑은 고딕'
 
+# 글 항목(lines → runs)을 TextFrame 에 쓴다. 같은 블록 안의 줄바꿈은 줄바꿈 문자(세로 탭), 블록이 바뀌면 새 문단.
+# 문단마다 줄 간격(정확히)·정렬·왼쪽 들여쓰기를 맞추고, 문단 사이 간격은 화면의 기준선 거리에서 구한다
+function Write-Runs($tf, $it, [double]$x0) {
+  $runs = New-Object System.Collections.ArrayList; $txt = ''
+  $paras = New-Object System.Collections.ArrayList     # 문단: 첫 줄·끝 줄 번호
+  for ($i = 0; $i -lt $it.lines.Count; $i++) {
+    $pi = if ($it.paras) { $it.paras[$i] } else { $null }
+    if ($i -gt 0) {
+      $prev = if ($it.paras) { $it.paras[$i-1] } else { $null }
+      if ($pi -and $prev -and $pi.blk -ne $prev.blk) { $txt += "`r"; [void]$paras.Add(@{ a = $i; z = $i }) } else { $txt += [char]11; $paras[$paras.Count-1].z = $i }
+    } else { [void]$paras.Add(@{ a = 0; z = 0 }) }
+    foreach ($r in $it.lines[$i]) { [void]$runs.Add(@{ s = $txt.Length; n = $r.s.Length; r = $r }); $txt += $r.s }
+  }
+  $tr = $tf.TextRange; $tr.Text = $txt
+  $tr.Font.Name = $FONT; $tr.Font.NameFarEast = $FONT_KO
+  $pf = $tr.ParagraphFormat; $pf.Bullet.Visible = 0; $pf.SpaceBefore = 0; $pf.SpaceAfter = 0
+  $pf.LineRuleWithin = 0; $pf.SpaceWithin = [double]$it.lh
+  $pf.Alignment = if ($it.align -eq 'c') { 2 } elseif ($it.align -eq 'r') { 3 } else { 1 }
+  foreach ($ru in $runs) {
+    if ($ru.n -le 0) { continue }
+    $ch = $tr.Characters($ru.s + 1, $ru.n); $r = $ru.r
+    $ch.Font.Size = [double]$r.sz; $ch.Font.Bold = [int][bool]$r.b; $ch.Font.Italic = [int][bool]$r.i
+    $ch.Font.Color.RGB = (RGBi $r.c)
+  }
+  if (-not $it.paras) { return }
+  $tr2 = $tf.Parent.TextFrame2.TextRange
+  for ($k = 0; $k -lt $paras.Count; $k++) {
+    $pa = $paras[$k]; $p0 = $it.paras[$pa.a]
+    $pp = $tr.Paragraphs($k + 1).ParagraphFormat
+    $pp.LineRuleWithin = 0; $pp.SpaceWithin = [double]$p0.lh
+    $pp.Alignment = if ($p0.align -eq 'c') { 2 } elseif ($p0.align -eq 'r') { 3 } else { 1 }
+    if ($k -gt 0) { $gap = [double]$p0.base - [double]$it.paras[$paras[$k-1].z].base - [double]$p0.lh; $pp.LineRuleBefore = 0; $pp.SpaceBefore = [math]::Max(0, $gap) }
+    if ($p0.align -eq 'l') { $ind = [math]::Max(0, [double]$p0.x - $x0); $q = $tr2.Paragraphs($k + 1).ParagraphFormat; $q.FirstLineIndent = 0; $q.LeftIndent = $ind }
+  }
+}
+
 $m = New-Object System.Threading.Mutex($false, 'Local\ai_ppt_lock'); $got = $false
 try {
   try { $got = $m.WaitOne([TimeSpan]::FromMinutes(20)) } catch [System.Threading.AbandonedMutexException] { $got = $true }
@@ -57,7 +93,17 @@ try {
           if ($it.fill) { $sh.Fill.Visible = -1; $sh.Fill.Solid(); $sh.Fill.ForeColor.RGB = (RGBi $it.fill.hex); $sh.Fill.Transparency = [math]::Round(1 - [double]$it.fill.a, 2) } else { $sh.Fill.Visible = 0 }
           if ($it.stroke) { $sh.Line.Visible = -1; $sh.Line.ForeColor.RGB = (RGBi $it.stroke.hex); $sh.Line.Weight = [double]$it.sw; if ($it.dash) { $sh.Line.DashStyle = 4 } elseif ($it.dot) { $sh.Line.DashStyle = 3 } } else { $sh.Line.Visible = 0 }
           $sh.Shadow.Visible = 0
-          $sh.TextFrame.TextRange.Text = ''
+          $tf = $sh.TextFrame
+          if ($it.text) {
+            # 상자 안에 글: 한 줄이면 위아래 가운데, 여러 줄이면 화면의 첫 줄 위치에 맞춰 위에서부터
+            $t = $it.text; $tf.WordWrap = 0; $tf.AutoSize = 0
+            if ($t.align -eq 'l') { $tf.MarginLeft = [math]::Max(0, ($t.x - $it.x)) * $sx; $tf.MarginRight = 0 }
+            else { $tf.MarginLeft = [math]::Max(0, [double]$t.pad.l - 3) * $sx; $tf.MarginRight = [math]::Max(0, [double]$t.pad.r - 3) * $sx; $tf.WordWrap = -1 }   # 글꼴 폭 차이로 줄이 넘어가지 않게 여유 3pt
+            if ($t.lines.Count -le 1) { $tf.VerticalAnchor = 3; $tf.MarginTop = 0; $tf.MarginBottom = 0 }
+            else { $tf.VerticalAnchor = 1; $tf.MarginTop = [math]::Max(0, ($t.y - $it.y)) * $sy; $tf.MarginBottom = 0 }
+            Write-Runs $tf $t ([double]$t.x)
+            if ($t.ls -and [double]$t.ls -ne 0) { $sh.TextFrame2.TextRange.Font.Spacing = [double]$t.ls }
+          } else { $tf.TextRange.Text = '' }
           Track $sh $it.group
         }
         'line' {
@@ -86,14 +132,6 @@ try {
           Track $sh $it.group
         }
         'text' {
-          # 화면의 줄바꿈을 그대로: 줄 사이는 줄바꿈 문자(세로 탭), 상자는 줄바꿈 없이
-          $runs = New-Object System.Collections.ArrayList; $txt = ''
-          $ln = 0
-          foreach ($line in $it.lines) {
-            if ($ln -gt 0) { $txt += [char]11 }
-            foreach ($r in $line) { [void]$runs.Add(@{ s = $txt.Length; n = $r.s.Length; r = $r }); $txt += $r.s }
-            $ln++
-          }
           $isCenter = $it.align -eq 'c'; $isRight = $it.align -eq 'r'
           $bx = if ($isCenter -or $isRight) { $it.bx } else { $it.x }
           $bw = if ($isCenter -or $isRight) { $it.bw } else { $it.w }
@@ -105,17 +143,7 @@ try {
           $tf = $sh.TextFrame; $tf.WordWrap = [int]($isCenter -or $isRight) * -1; $tf.AutoSize = 0
           $tf.MarginLeft = 0; $tf.MarginRight = 0; $tf.MarginTop = 0; $tf.MarginBottom = 0
           $tf.VerticalAnchor = 1
-          $tr = $tf.TextRange; $tr.Text = $txt
-          $tr.Font.Name = $FONT; $tr.Font.NameFarEast = $FONT_KO
-          $pf = $tr.ParagraphFormat; $pf.Bullet.Visible = 0; $pf.SpaceBefore = 0; $pf.SpaceAfter = 0
-          $pf.LineRuleWithin = 0; $pf.SpaceWithin = $lh
-          $pf.Alignment = if ($isCenter) { 2 } elseif ($isRight) { 3 } else { 1 }
-          foreach ($ru in $runs) {
-            if ($ru.n -le 0) { continue }
-            $ch = $tr.Characters($ru.s + 1, $ru.n); $r = $ru.r
-            $ch.Font.Size = [double]$r.sz; $ch.Font.Bold = [int][bool]$r.b; $ch.Font.Italic = [int][bool]$r.i
-            $ch.Font.Color.RGB = (RGBi $r.c)
-          }
+          Write-Runs $tf $it ([double]$it.x)
           if ($it.ls -and [double]$it.ls -ne 0) { $sh.TextFrame2.TextRange.Font.Spacing = [double]$it.ls }   # 자간
           if ($isCenter -or $isRight) { } else { $sh.Width = ($it.w + 6) * $sx }
           Track $sh $it.group
