@@ -27,7 +27,9 @@ const item = it => {
     case 'panel': return `<div class="ov-panel"${P} style="${pos(it.x,it.y)};width:${it.w||30}%;--c:${c};--tilt:${+it.tilt||0}deg"><div class="ov-panel__in">`
                        + `${it.title!==undefined?`<b class="ov-panel__t">${it.n!==undefined?OP.step(it.n,it.flow):''}${txt(it.title)}</b>`:''}`
                        + (it.rows||[]).map(r=>`<div class="ov-panel__r">${txt(r.k)}${r.badge?`<em>${txt(r.v)}</em>`:txt(r.v)}</div>`).join('') + `</div></div>`;
-    case 'chat':  return `<div class="ov-chat${anchor}"${P} style="${pos(it.x,it.y)};width:${it.w||28}%;${it.h?`height:${it.h}%;`:''}--c:${c}">`
+    case 'band':  return `<div class="ov-band${anchor}"${P} style="${pos(it.x,it.y)};width:${it.w||40}%;padding-left:${it.inset||0}%;--c:${c}">`
+                       + `<b>${it.n!==undefined?[].concat(it.n).map(n=>OP.step(n,it.flow)).join(''):''}${txt(it.title)}</b>${it.desc!==undefined?txt(it.desc):''}</div>`;
+    case 'chat':  return `<div class="ov-chat${String(it.me)==='left'?' ov-chat--me-left':''}${it.big?' ov-chat--big':''}${it.h?' ov-chat--fill':''}${anchor}"${P} style="${pos(it.x,it.y)};width:${it.w||28}%;${it.h?`height:${it.h}%;`:''}--c:${c}">`
                        + (it.title!==undefined?`<b class="ov-chat__t">${txt(it.title)}</b>`:'')
                        + (it.msgs||[]).map(m=>{ const ns=[].concat(m.n===undefined?[]:m.n);
                            return `<div class="ov-chat__m ${String(m.side)==='me'?'is-me':'is-ai'}">${ns.map(n=>OP.step(n,m.flow||it.flow)).join('')}${txt(m.t)}</div>`; }).join('')

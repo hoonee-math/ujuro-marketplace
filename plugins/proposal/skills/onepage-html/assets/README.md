@@ -93,7 +93,8 @@ A4 가로 한 장짜리 제안서를 재사용 컴포넌트로 만든다.
 | `text` | 그림 위 글자 | `x, y, text, dark, anchor` |
 | `sym` | 기호(+, →) | `x, y, text, flow` |
 | `inset` | 작은 사진(전후 대비 등) | `x, y, w, src, title, ratio, anchor` |
-| `chat` | 그림 위 대화 창 | `x, y, w, h, title, msgs:[{t, side:'me'|'ai', n(번호 또는 [번호…]), flow}], flow, anchor` |
+| `chat` | 그림 위 대화 창 | `x, y, w, h, title, msgs:[{t, side:'me'|'ai', n(번호 또는 [번호…]), flow}], flow, anchor`. 사람 말풍선을 왼쪽에 두려면 `me:'left'`, 본문 크기 글자는 `big:true`, `h` 를 주면 말풍선을 세로로 고르게 편다 |
+| `band` | 줄 맞춤 띠(선 대신 잇기) | `x, y, w, inset, n(번호 또는 [번호…]), title, desc, flow, anchor`. 대화 창 같은 것 뒤에 깔고 `inset` 만큼 가려지게 두면 그 뒤에서 뻗어 나온다. 높이를 말풍선에 맞출 때 `anchor:'l'` |
 | `frame` | 실물 둘레의 모서리 괄호 | `x, y, w, h, flow` |
 | `panel` | 항목·값 줄이 있는 정보 패널(값에 `badge:true` 면 배지) | `x, y, w, n, title, rows:[{k,v,badge}], flow, tilt` |
 

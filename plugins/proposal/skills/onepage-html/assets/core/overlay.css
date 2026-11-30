@@ -27,10 +27,11 @@
 .ov-inset{margin:0;border:1.5pt solid #fff;background:#fff;box-shadow:0 1pt 4pt rgba(14,27,51,.3)}
 .ov-inset img{display:block;width:100%;object-fit:cover}
 .ov-inset figcaption{padding:1pt var(--box-x);font-weight:700;color:var(--c-navy);white-space:nowrap}
-/* 기준점: 기본은 상자의 왼쪽 위. tr = 오른쪽 위, c = 가운데, b = 가운데 아래 */
+/* 기준점: 기본은 상자의 왼쪽 위. tr = 오른쪽 위, c = 가운데, b = 가운데 아래, l = 왼쪽 가운데 */
 .ov-at-tr{transform:translateX(-100%)}
 .ov-at-c{transform:translate(-50%,-50%)}
 .ov-at-b{transform:translate(-50%,-100%)}
+.ov-at-l{transform:translateY(-50%)}   /* 왼쪽 가운데: 선이 닿는 높이에 상자 가운데를 맞출 때 */
 .ov-img{height:auto}
 .ov-head{width:7pt;height:7pt;background:var(--c);clip-path:polygon(0 0,100% 50%,0 100%)}
 /* 도식 상자: outline = 흐름 색 테두리, fill = 흐름 색 바탕 */
@@ -76,3 +77,18 @@
 .ov-chat__m.is-ai{align-self:flex-start;background:#fff;border:.75pt solid var(--c-line);border-top-left-radius:1.5pt;color:var(--c-ink)}
 .ov-chat__m.is-me{align-self:flex-end;background:var(--c-blue);color:#fff;border-top-right-radius:1.5pt}
 .ov-chat__m .step-no{font-size:var(--fs-micro)}
+/* me:'left' — 사람 말풍선을 왼쪽, AI 를 오른쪽에 (사람이 그림 왼쪽에 있을 때) */
+.ov-chat--me-left .ov-chat__m.is-me{align-self:flex-start;border-top-right-radius:6pt;border-top-left-radius:1.5pt}
+.ov-chat--me-left .ov-chat__m.is-ai{align-self:flex-end;border-top-left-radius:6pt;border-top-right-radius:1.5pt}
+/* big:true — 대화 창이 그림의 주인공일 때 본문 크기 글자와 넓은 간격 */
+.ov-chat--big{font-size:var(--fs-body);gap:var(--s3);padding:var(--s4) var(--s3)}
+.ov-chat--big .ov-chat__t{font-size:var(--fs-body)}
+.ov-chat--big .ov-chat__m{padding:var(--s1) var(--s3)}
+/* h 를 준 대화 창은 말풍선을 세로로 고르게 편다 */
+.ov-chat--fill{justify-content:space-between}
+/* 띠: 선 대신 줄 맞춤으로 잇는다. 대화 창 같은 것 뒤에서 나와 오른쪽으로 뻗고(inset = 가려지는 왼쪽 폭, 그림 폭 기준 %), 안에 단계 설명 */
+.ov-band{box-sizing:border-box;display:flex;flex-direction:column;gap:1pt;padding-top:var(--s2);padding-bottom:var(--s2);padding-right:var(--s3);
+  background:color-mix(in srgb,var(--c) 14%,#fff);border-radius:0 6pt 6pt 0;box-shadow:inset 0 0 0 .75pt color-mix(in srgb,var(--c) 28%,transparent);
+  color:var(--c-muted);line-height:var(--lh-tight)}
+.ov-band>b{display:flex;align-items:center;font-size:var(--fs-body);color:var(--c-navy)}
+.ov-band>span{white-space:pre-line}
