@@ -205,6 +205,15 @@
 .chiprows--navy .tx-body{color:#fff;font-weight:700}
 .rule--navy{border-top-color:rgba(255,255,255,.22)}
 .on-navy .tx-micro{color:var(--c-on-navy-label)}
+/* 역할 나누기 */
+.card>.roles{flex:1 1 auto;min-height:0}
+.roles{display:flex;flex-direction:column;gap:var(--s3)}
+.roles__g{flex:1;display:flex;gap:var(--s3);align-items:stretch}
+.roles__name{flex:0 0 28pt;border-radius:var(--r-box);display:flex;align-items:center;justify-content:center;font-size:var(--fs-cell);font-weight:700;color:#fff;text-align:center}
+.roles__name .slot{--sk:rgba(255,255,255,.5)}
+.roles__g>.chiprows{flex:1;justify-content:space-between;padding:var(--s1) 0}
+.roles__g .chip-k{flex-basis:30pt}
+.tone-blue{background:#1A6FC4;color:#fff}.tone-navy{background:var(--c-navy);color:#fff}
 /* 가로 칸 */
 .hcols{display:flex}
 .hcols>div{flex:1;min-width:0;padding:0 var(--s3);border-left:.75pt solid var(--c-line);display:flex;flex-direction:column;gap:var(--s1)}

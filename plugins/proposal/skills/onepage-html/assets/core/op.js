@@ -131,7 +131,7 @@ OP.audit = (root=document) => {
     pg.querySelectorAll('.card').forEach(c=>{
       const cs=getComputedStyle(c), r=c.getBoundingClientRect();
       const inner = r.bottom/k - parseFloat(cs.paddingBottom) - parseFloat(cs.borderBottomWidth);
-      let bottom=0; c.querySelectorAll('.slot,.pic,.tile,td,th,.bar,.met,.chat,.goals>div').forEach(e=>bottom=Math.max(bottom,e.getBoundingClientRect().bottom/k));
+      let bottom=0; c.querySelectorAll('.slot,.pic,.tile,td,th,.bar,.met,.chat,.goals>div,.roles__name').forEach(e=>bottom=Math.max(bottom,e.getBoundingClientRect().bottom/k));
       const inTbl = Math.max(0,...[...c.querySelectorAll('.tblwrap')].map(w=>w.firstElementChild.offsetHeight-w.offsetHeight-1));
       const over = Math.max(bottom-inner, c.scrollHeight-c.clientHeight, inTbl)*.75, gap=(inner-bottom)*.75;
       const clip=[...c.querySelectorAll('.slot')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.dataset.slot);

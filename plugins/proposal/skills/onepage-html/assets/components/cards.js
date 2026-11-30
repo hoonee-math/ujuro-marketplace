@@ -43,6 +43,9 @@ define('본문_카드_요약_제목설명','요약','굵은 제목 + 설명 줄 
   p=>`${label(p.label)}<div class="keydesc">${many(p.rows,3).map(r=>`<div>${slot('항목 제목','tx-item',r.t,[52])}${slot('설명','tx-body',r.d,1)}</div>`).join('')}</div>`,true);
 define('본문_카드_요약_구분칩','요약','구분 칩 + 한 줄 설명','card--line',
   p=>`${label(p.label)}<div class="chiprows">${many(p.rows,4).map(r=>`<div><span class="chip-k tone-${OP.esc(r.tone||'cool')}">${slot('구분','',r.k,[80])}</span>${slot('내용','tx-body',r.d,1)}</div>`).join('')}</div>`,true);
+/* 역할 나누기: 묶음(예: AI / 사람)마다 이름표를 세로로 세우고, 옆에 구분 칩 + 한 줄 설명. 묶음이 남는 높이를 나눠 가진다 */
+define('본문_카드_요약_역할분담','요약','묶음 이름표 + 구분 칩 줄 (누가 무엇을 맡는지)','card--line',
+  p=>`${label(p.label)}<div class="roles">${many(p.groups,2).map(g=>`<div class="roles__g"><span class="roles__name tone-${OP.esc(g.tone||'cool')}">${slot('묶음 이름','',g.name,[70])}</span><div class="chiprows">${many(g.rows,3).map(r=>`<div><span class="chip-k tone-${OP.esc(r.tone||g.chip||'cool')}">${slot('구분','',r.k,[80])}</span>${slot('내용','tx-body',r.d,1)}</div>`).join('')}</div></div>`).join('')}</div>`,true);
 define('본문_카드_요약_가로칸','요약','세로선으로 나눈 가로 칸 (핵심어 + 짧은 설명)','card--line',
   p=>`${label(p.label)}<div class="hcols">${many(p.cols,3).map(c=>`<div>${slot('핵심어','tx-item',c.t,[80])}${slot('보조 설명','tx-micro',c.d,[90])}</div>`).join('')}</div>`,true);
 
