@@ -1,5 +1,12 @@
 (function(){
 const q = new URLSearchParams(location.search);
+if (q.has('export')) {              // scripts/onepage-pptx.mjs 가 쓰는 배치 내보내기 모드
+  const v = OP.versions.find(x=>x.id===q.get('export')) || OP.versions[0];
+  document.body.className = 'check'; document.body.innerHTML = OP.renderPage(v, 'fill'); OP.draw(document.body);
+  const done = () => { OP.draw(document.body); const pre=document.createElement('pre'); pre.id='op-export'; pre.hidden=true; pre.textContent=JSON.stringify(OP.exportLayout(document.querySelector('.page'))); document.body.append(pre); };
+  const imgs=[...document.images].filter(i=>!i.complete); if (!imgs.length) done(); else { let k=imgs.length; const one=()=>{ if(--k===0) done(); }; imgs.forEach(i=>{ i.addEventListener('load',one,{once:true}); i.addEventListener('error',one,{once:true}); }); }
+  return;
+}
 if (q.has('check')) {               // scripts/onepage-check.mjs 가 쓰는 점검 모드
   const v = OP.versions.find(x=>x.id===q.get('check')) || OP.versions[0];
   document.body.className = 'check'; document.body.innerHTML = OP.renderPage(v, q.get('mode')||'sk'); OP.draw(document.body);
