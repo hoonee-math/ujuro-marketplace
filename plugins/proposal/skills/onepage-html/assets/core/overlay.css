@@ -103,7 +103,7 @@
 .ov-chat--small{font-size:var(--fs-small)}
 .ov-chat--xs{font-size:calc((var(--fs-small) + var(--fs-micro)) / 2);gap:2pt}   /* small:'xs' — 더 작게 */
 /* 대화 창 안의 구분선(채널이 바뀔 때 등)과 음성 통화 말풍선(점선, 옅은 남색) */
-.ov-chat__sep{display:flex;align-items:center;gap:var(--s2);color:var(--c-muted);font-size:var(--fs-micro);white-space:nowrap}
+.ov-chat__sep{display:flex;align-items:center;gap:var(--s2);color:var(--c-navy);font-size:var(--fs-micro);font-weight:700;white-space:nowrap}
 .ov-chat__sep::before,.ov-chat__sep::after{content:"";flex:1;border-top:.75pt dashed var(--c-line)}
 .ov-chat__m.is-voice.is-ai{border-style:dashed}
 .ov-chat__m.is-voice.is-me{background:#3F5A86}
