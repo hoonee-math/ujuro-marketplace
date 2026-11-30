@@ -98,3 +98,5 @@
   color:var(--c-muted);line-height:var(--lh-tight)}
 .ov-band>b{display:flex;align-items:center;font-size:var(--fs-body);color:var(--c-navy)}
 .ov-band>span{white-space:pre-line}
+/* small:true — 말이 많을 때 작은 글자 */
+.ov-chat--small{font-size:var(--fs-small)}
