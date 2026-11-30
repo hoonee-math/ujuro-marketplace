@@ -111,9 +111,9 @@ tdef('컴팩트_배지설명','컴팩트 + 배지 + 설명',{cols:[12,30,37,21],
 tdef('컴팩트_점설명','컴팩트 + 상태 점 + 설명 박스',{cols:[30,44,26],cls:'tbl--compact',wrap:(r,c,s)=>c?s:`<span class="cellrow"><i class="dot ${['','dot--amber','dot--mute',''][r%4]}"></i>${s}</span>`},p=>`<div class="bar">${slot('설명 박스','tx-micro',p.sum,[72])}</div>`);
 
 /* ── 프로세스: 단계 수는 steps 로 바꾼다 ── */
-const barOf = (n,v,d) => v===false ? '' : `<div class="bar">${slot(n,'tx-item',v,d)}</div>`;
+const barOf = (n,v,d,tone) => v===false ? '' : `<div class="bar${tone?' bar--'+OP.esc(tone):''}">${slot(n,'tx-item',v,d)}</div>`;   // tone: navy = 결론 띠(남색, 가운데)
 define('본문_카드_프로세스_박스4','프로세스','박스 + 화살표 + 설명 바','card--line',
-  p=>`${label(p.label)}<div class="steps">${many(p.steps,4).map(s=>`<div class="step-box ctr">${slot('단계명','tx-item',s.t,[72])}${note('짧은 설명',s.d,p.lines||2)}</div>`).join('')}</div>${barOf('설명',p.sum,[62])}`);
+  p=>`${label(p.label)}<div class="steps">${many(p.steps,4).map(s=>`<div class="step-box ctr">${slot('단계명','tx-item',s.t,[72])}${note('짧은 설명',s.d,p.lines||2)}</div>`).join('')}</div>${barOf('설명',p.sum,[62],p.sumTone)}`);
 define('본문_카드_프로세스_쉐브론3','프로세스','쉐브론 + 설명 + 요약 바','card--line',
   p=>`${label(p.label)}<div class="steps steps--chev">${many(p.steps,3).map(s=>`<div class="ctr">${slot('단계명','tx-item',s.t,[64])}</div>`).join('')}</div><div class="steps steps--text">${many(p.steps,3).map(s=>`<div>${note('단계 설명',s.d,p.lines||2)}</div>`).join('')}</div>${barOf('요약 바',p.sum,[56])}`);
 define('본문_카드_프로세스_세로4','프로세스','세로 타임라인','card--line',

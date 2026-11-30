@@ -52,6 +52,11 @@
 .tile--good{background:var(--c-tint-good)}
 .tile .tx-item{font-size:var(--fs-cell)}
 
+/* 결론 띠: 남색 바탕, 흰 글자, 가운데 정렬 */
+.bar--navy{background:var(--c-navy);text-align:center}
+.bar--navy .tx-item{color:#fff}
+.bar--navy .slot{--sk:rgba(255,255,255,.5)}
+
 /* 이미지 카드 */
 .card .pic{min-height:40pt}
 .pics{display:flex;gap:var(--box-gap)}
