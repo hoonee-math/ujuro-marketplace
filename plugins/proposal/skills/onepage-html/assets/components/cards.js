@@ -16,10 +16,10 @@ define('본문_카드_강조_좌측바','강조','연한 바탕 + 좌측 강조 
 define('본문_카드_강조_숫자칩','강조','숫자 좌, 설명 우, 칩','card--navy on-navy card--split',
   p=>`<div class="split__num">${slot('큰 숫자','tx-num',p.num,[84])}</div><i class="split__rule"></i><div class="stack">${label(p.label)}${slot('지표 설명','tx-body',p.desc,2)}<div class="chip">${slot('상태 칩','ctr',p.chip,[70])}</div></div>`);
 
-/* 실적과 목표를 한 카드에 두되 성격을 나눠 보인다: 위는 확인된 숫자 하나와 출처, 아래는 '목표(안)' 표시를 단 목표 칸 */
+/* 실적과 목표를 한 카드에 두되 성격을 나눠 보인다: 위는 확인된 숫자 하나와 출처, 아래는 '목표(안)' 표시를 단 목표 칸(goalTag:false 면 표시 없이 칸만) */
 define('본문_카드_강조_실적목표','강조','실적 숫자 하나 + 목표(안) 칸 여러 개','card--navy on-navy',
   p=>`${label(p.label)}<div class="fact">${slot('큰 숫자','tx-num',p.num,[30])}<div class="stack">${slot('지표 설명','tx-body',p.desc,2)}${slot('출처','tx-micro',p.src,[80])}</div></div>`
-    +(p.goals===false?'':`<div class="goals"><span class="goals__tag">${slot('목표 표시','',p.goalTag,[100])}</span>${many(p.goals,3).map(g=>`<div>${slot('목표 값','tx-item',g.n,[60])}${slot('목표 항목','tx-micro',g.t,[86])}</div>`).join('')}</div>`),true);
+    +(p.goals===false?'':`<div class="goals">${p.goalTag===false?'':`<span class="goals__tag">${slot('목표 표시','',p.goalTag,[100])}</span>`}${many(p.goals,3).map(g=>`<div>${slot('목표 값','tx-item',g.n,[60])}${slot('목표 항목','tx-micro',g.t,[86])}</div>`).join('')}</div>`),true);
 
 /* 숫자보다 짧은 구분 몇 개로 문제를 앞세우고, 그 아래 한 단락으로 풀어 쓴다(근거 수치는 단락 안에) */
 define('본문_카드_강조_구분칩','강조','다크 바탕 + 구분 칩 줄 + 풀어 쓴 설명','card--navy on-navy',
