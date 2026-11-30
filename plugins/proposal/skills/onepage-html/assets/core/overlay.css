@@ -76,7 +76,13 @@
 .ov-chat__m{max-width:86%;padding:2pt var(--s2);border-radius:6pt;line-height:var(--lh-tight)}
 .ov-chat__m.is-ai{align-self:flex-start;background:#fff;border:.75pt solid var(--c-line);border-top-left-radius:1.5pt;color:var(--c-ink)}
 .ov-chat__m.is-me{align-self:flex-end;background:var(--c-blue);color:#fff;border-top-right-radius:1.5pt}
-.ov-chat__m .step-no{font-size:var(--fs-micro)}
+/* 번호는 문장 앞이 아니라 AI 말풍선의 바깥 모서리에 단다(띠·설명과 잇는 표시) */
+.ov-chat__m{position:relative}
+.ov-chat__m .step-no{position:absolute;top:50%;transform:translateY(-50%);margin:0;font-size:var(--fs-micro)}
+.ov-chat__m.is-ai .step-no{left:-7pt}
+.ov-chat--me-left .ov-chat__m.is-ai .step-no{left:auto;right:-7pt}
+.ov-chat__m .step-no+.step-no{top:calc(50% + 10pt)}
+.ov-chat__m{white-space:pre-line}
 /* me:'left' — 사람 말풍선을 왼쪽, AI 를 오른쪽에 (사람이 그림 왼쪽에 있을 때) */
 .ov-chat--me-left .ov-chat__m.is-me{align-self:flex-start;border-top-right-radius:6pt;border-top-left-radius:1.5pt}
 .ov-chat--me-left .ov-chat__m.is-ai{align-self:flex-end;border-top-left-radius:6pt;border-top-right-radius:1.5pt}
