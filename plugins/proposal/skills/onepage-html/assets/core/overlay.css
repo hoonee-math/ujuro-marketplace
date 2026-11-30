@@ -68,3 +68,11 @@
 .ov-panel__r>span:first-child{color:#A9C4CC}
 .ov-panel__r>span:last-child,.ov-panel__r>em{font-weight:700;justify-self:start}
 .ov-panel__r>em{font-style:normal;background:var(--c);color:#04202A;border-radius:99pt;padding:0 6pt}
+/* 그림 위 대화 창: 사람(me)은 오른쪽 진한 말풍선, AI 는 왼쪽 흰 말풍선. 말풍선 앞 번호는 줄기 번호 */
+.ov-chat{display:flex;flex-direction:column;gap:3pt;padding:var(--s3) var(--s2);background:rgba(242,245,251,.96);border:1pt solid var(--c-line);
+  border-radius:6pt;box-shadow:0 1pt 4pt rgba(14,27,51,.2)}
+.ov-chat__t{align-self:center;font-size:var(--fs-cell);color:var(--c-navy)}
+.ov-chat__m{max-width:86%;padding:2pt var(--s2);border-radius:6pt;line-height:var(--lh-tight)}
+.ov-chat__m.is-ai{align-self:flex-start;background:#fff;border:.75pt solid var(--c-line);border-top-left-radius:1.5pt;color:var(--c-ink)}
+.ov-chat__m.is-me{align-self:flex-end;background:var(--c-blue);color:#fff;border-top-right-radius:1.5pt}
+.ov-chat__m .step-no{font-size:var(--fs-micro)}

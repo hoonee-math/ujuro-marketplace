@@ -27,6 +27,11 @@ const item = it => {
     case 'panel': return `<div class="ov-panel"${P} style="${pos(it.x,it.y)};width:${it.w||30}%;--c:${c};--tilt:${+it.tilt||0}deg"><div class="ov-panel__in">`
                        + `${it.title!==undefined?`<b class="ov-panel__t">${it.n!==undefined?OP.step(it.n,it.flow):''}${txt(it.title)}</b>`:''}`
                        + (it.rows||[]).map(r=>`<div class="ov-panel__r">${txt(r.k)}${r.badge?`<em>${txt(r.v)}</em>`:txt(r.v)}</div>`).join('') + `</div></div>`;
+    case 'chat':  return `<div class="ov-chat${anchor}"${P} style="${pos(it.x,it.y)};width:${it.w||28}%;${it.h?`height:${it.h}%;`:''}--c:${c}">`
+                       + (it.title!==undefined?`<b class="ov-chat__t">${txt(it.title)}</b>`:'')
+                       + (it.msgs||[]).map(m=>{ const ns=[].concat(m.n===undefined?[]:m.n);
+                           return `<div class="ov-chat__m ${String(m.side)==='me'?'is-me':'is-ai'}">${ns.map(n=>OP.step(n,m.flow||it.flow)).join('')}${txt(m.t)}</div>`; }).join('')
+                       + `</div>`;
     case 'inset': return `<figure class="ov-inset${anchor}"${P} style="${pos(it.x,it.y)};width:${it.w||25}%">`
                        + `${txt(it.title,'figcaption')}<img src="${esc(it.src)}" alt="${esc(it.title||'')}" style="aspect-ratio:${it.ratio||'4/3'}"></figure>`;
     default: return '';

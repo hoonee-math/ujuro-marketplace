@@ -67,7 +67,7 @@ define('본문_이미지카드_설명패널','이미지','대표 이미지 + 오
 /* ── 대화: 메신저 화면처럼 주고받는 말. side 가 없으면 첫 말부터 사람·AI 를 번갈아 놓는다.
    말에 n(과 flow)을 주면 말풍선 모서리에 번호 줄기 표가 붙는다. 대화 창이 남는 높이를 가져간다 ── */
 define('본문_카드_대화_메신저','대화','메신저처럼 주고받는 말풍선','card--line',
-  p=>`${label(p.label)}<div class="chat">${many(p.msgs,5).map((m,i)=>{const me=m.side?m.side==='me':i%2===0;
+  p=>`${label(p.label)}<div class="chat">${many(p.msgs,5).map((m,i)=>{const me=m.side?String(m.side)==='me':i%2===0;
     return `<div class="chat__msg ${me?'is-me':'is-ai'}"><div class="chat__who">${m.n!==undefined&&OP.step?OP.step(m.n,m.flow||p.flow):''}${slot('화자','tx-micro',m.who,[24])}</div><div class="chat__bubble">${slot('말','tx-body',m.t,[92,56])}</div></div>`}).join('')}</div>${note('설명',p.note,false)}`,true);
 
 /* ── 표: 프레임과 표를 한 컴포넌트로 묶는다 (PPTX 는 표를 그룹에 넣을 수 없어 둘로 나뉘어 있었다)

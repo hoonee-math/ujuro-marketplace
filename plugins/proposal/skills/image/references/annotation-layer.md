@@ -32,6 +32,7 @@
 | `text` | 이미지 위 글자 | `x, y, text, dark, anchor` |
 | `sym` | 기호(+, →) | `x, y, text, flow` |
 | `inset` | 작은 사진(전후 대비 등) | `x, y, w, src, title, ratio, anchor` |
+| `chat` | 그림 위 대화 창 | `x, y, w, h, title, msgs:[{t, side:'me'|'ai', n(번호 또는 [번호…]), flow}], flow, anchor` |
 
 - `anchor`: 상자의 어느 점을 `x, y` 에 둘지. 없으면 왼쪽 위, `tr` 오른쪽 위, `c` 가운데, `b` 가운데 아래.
 - `flow`: 흐름 이름. 색은 문서 쪽에서 흐름마다 한 번 정하고, 카드 글·도식의 번호와 같은 색을 쓴다. 같은 번호·색이 카드와 그림을 한 줄기로 잇는다.
