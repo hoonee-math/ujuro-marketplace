@@ -65,16 +65,17 @@ image 스킬로 바탕 이미지와 설명 층 명세를 만든다. 설명(표�
 완성한 버전을 편집할 수 있는 PPTX 도형으로 다시 그린다. 화면의 위치·색·줄바꿈을 그대로 읽어 옮기고, 카드마다 컴포넌트 이름으로 묶는다. 헤더·푸터는 템플릿 1번 슬라이드의 이름 붙은 도형에 글만 넣는다.
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/scripts/onepage-export.mjs" <과제 폴더>/onepage --version <id>
+node "${CLAUDE_PLUGIN_ROOT}/scripts/onepage-export.mjs" <과제 폴더>/onepage --version <id> [--pdf] [--png]
 pwsh -File "${CLAUDE_PLUGIN_ROOT}/scripts/onepage-pptx.ps1" -Json <과제 폴더>/onepage/_export/<id>.json -Template <템플릿.pptx> -Out <결과.pptx> -Png <확인.png> [-Append]
 ```
 
+- `--pdf`·`--png` 를 주면 같은 버전을 PDF·PNG 로도 뽑는다(경로를 생략하면 `_export/<id>.pdf·png`). 공유용 PDF·이미지가 필요할 때 함께 뽑아 두면 PPTX 와 같은 판을 맞추기 쉽다.
 - 템플릿 원본은 그대로 두고 복사본에 그리는 쪽을 지향한다. 여러 버전을 한 파일에 모으려면 둘째 버전부터 `-Append` 로 덧붙인다.
 - 새로 만든 컴포넌트는 모음 버전(한 장에 컴포넌트를 예시 내용과 함께 모은 것)을 만들어 같은 방법으로 옮기면, PPTX 에서 컴포넌트 이름으로 묶인 요소로 쓸 수 있다. 공유용 파일에는 모음 페이지를 빼는 쪽이 보통이다.
 - 결과 PNG 를 HTML 점검 화면과 나란히 보고 다른 곳을 고친다.
 - 상자와 글이 따로 그려졌거나 쓸모없는 도형이 보이면, 슬라이드의 도형 목록(글 상자·빈 도형)을 뽑아 어떤 요소에서 나왔는지 확인하고 `core/export.js` 의 판단을 고쳐 시도한다.
-- 플러그인 엔진을 고쳤는데 결과에 반영되지 않으면, 과제 폴더 엔진이 예전 것일 수 있다. `onepage-new.mjs --update-engine` 으로 갱신한 뒤 다시 뽑아 본다.
-- 결과 파일을 지우거나 덮어쓰지 못하면 다른 프로그램(PowerPoint, 탐색기 미리 보기 등)에 열려 있는 경우가 많다. 닫고 다시 시도하거나 다른 이름으로 만든다.
+- 플러그인 엔진을 고쳤는데 결과에 반영되지 않으면, 과제 폴더 엔진이 예전 것일 수 있다. 점검·내보내기 스크립트가 엔진 차이를 "참고"로 알려 주니, 과제에서 일부러 고친 것이 아니면 `onepage-new.mjs --update-engine` 으로 갱신한 뒤 다시 뽑아 본다.
+- 결과 파일을 지우거나 덮어쓰지 못하면 다른 프로그램(PowerPoint, 탐색기 미리 보기 등)에 열려 있는 경우가 많다. 닫고 다시 시도하거나 `-Out` 을 다른 이름으로 해 본다.
 
 ## 7. 기록
 

@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:f
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { warnEngine } from './onepage-engine.mjs';
 
 const args = process.argv.slice(2);
 const dir = args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1]?.startsWith('--') !== true);
@@ -21,6 +22,7 @@ const chrome = candidates.find((p) => p && existsSync(p));
 if (!chrome) { console.error('Chrome 을 찾지 못했다. CHROME_PATH 에 실행 파일 경로를 넣는다.'); process.exit(1); }
 
 const index = path.resolve(dir, 'index.html');
+warnEngine(path.resolve(dir));
 const serve = path.resolve(dir, 'tools', 'serve.mjs');   // JSON 원본으로 묶음을 먼저 다시 만든다
 if (existsSync(serve)) execFileSync(process.execPath, [serve, '--build'], { stdio: 'ignore' });
 const ids = opt('versions') ? opt('versions').split(',')

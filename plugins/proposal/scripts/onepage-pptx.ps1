@@ -60,6 +60,10 @@ try {
   try { $got = $m.WaitOne([TimeSpan]::FromMinutes(20)) } catch [System.Threading.AbandonedMutexException] { $got = $true }
   if (-not $got) { throw 'PowerPoint 잠금 대기 초과' }
   $fresh = -not (Test-Path $Out)
+  if (-not $fresh) {   # 다른 프로그램(PowerPoint, 탐색기 미리 보기 등)에 열려 있으면 덧붙이기가 엇나갈 수 있어 먼저 알린다
+    try { $fs = [IO.File]::Open((Resolve-Path $Out).Path, 'Open', 'ReadWrite', 'None'); $fs.Close() }
+    catch { throw "$Out 이 다른 프로그램에 열려 있는 것 같다. 닫고 다시 시도하거나 -Out 을 다른 이름으로 해 본다" }
+  }
   if ($fresh) { Copy-Item $Template $Out }
   elseif (-not $Append) { throw "$Out 이 이미 있다. 덧붙이려면 -Append" }
   $app = New-Object -ComObject PowerPoint.Application
