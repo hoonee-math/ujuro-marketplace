@@ -1,5 +1,5 @@
 /* 화면 배치 내보내기: 그려진 한 장(.page)을 PowerPoint 가 다시 그릴 수 있는 도형 목록(pt 단위)으로 바꾼다.
-   scripts/onepage-pptx.mjs 가 ?export=<버전> 으로 열어 #op-export 의 JSON 을 읽는다.
+   scripts/onepage-export.mjs 가 ?export=<버전> 으로 열어 #op-export 의 JSON 을 읽고, onepage-pptx.ps1 이 그린다.
    - box  : 바탕색·테두리·둥근 모서리가 있는 상자(카드, 칩, 말풍선, 띠, 번호 원 등)
    - text : 글 한 덩어리. 화면에서 줄이 바뀐 자리를 그대로 담는다(lines → runs)
    - img  : 그림. object-fit:cover 로 잘린 부분은 crop(비율)로
