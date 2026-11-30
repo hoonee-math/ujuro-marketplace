@@ -198,6 +198,12 @@
 .chip-k{flex:0 0 36pt;border-radius:var(--r-box);padding:0 var(--s1);text-align:center;font-size:var(--fs-cell);font-weight:700;color:var(--c-navy);line-height:1.45}
 .chip-k .slot{--sk:rgba(14,27,51,.25)}
 .tone-amber{background:#F6C445}.tone-warm{background:var(--c-tint-warm)}.tone-cool{background:#DCE4F2}.tone-good{background:var(--c-tint-good)}
+/* 강조 카드 안의 구분 칩 */
+.chiprows--navy{gap:var(--s2)}
+.chiprows--navy .chip-k{flex-basis:44pt}
+.chiprows--navy .tx-body{color:#fff;font-weight:700}
+.rule--navy{border-top-color:rgba(255,255,255,.22)}
+.on-navy .tx-micro{color:var(--c-on-navy-label)}
 /* 가로 칸 */
 .hcols{display:flex}
 .hcols>div{flex:1;min-width:0;padding:0 var(--s3);border-left:.75pt solid var(--c-line);display:flex;flex-direction:column;gap:var(--s1)}

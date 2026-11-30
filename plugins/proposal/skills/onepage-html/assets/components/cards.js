@@ -21,6 +21,11 @@ define('본문_카드_강조_실적목표','강조','실적 숫자 하나 + 목�
   p=>`${label(p.label)}<div class="fact">${slot('큰 숫자','tx-num',p.num,[30])}<div class="stack">${slot('지표 설명','tx-body',p.desc,2)}${slot('출처','tx-micro',p.src,[80])}</div></div>`
     +(p.goals===false?'':`<div class="goals"><span class="goals__tag">${slot('목표 표시','',p.goalTag,[100])}</span>${many(p.goals,3).map(g=>`<div>${slot('목표 값','tx-item',g.n,[60])}${slot('목표 항목','tx-micro',g.t,[86])}</div>`).join('')}</div>`),true);
 
+/* 숫자보다 짧은 구분 몇 개로 문제를 앞세우고, 그 아래 한 단락으로 풀어 쓴다(근거 수치는 단락 안에) */
+define('본문_카드_강조_구분칩','강조','다크 바탕 + 구분 칩 줄 + 풀어 쓴 설명','card--navy on-navy',
+  p=>`${label(p.label)}<div class="chiprows chiprows--navy">${many(p.rows,3).map(r=>`<div><span class="chip-k tone-${OP.esc(r.tone||'amber')}">${slot('구분','',r.k,[80])}</span>${slot('내용','tx-body',r.d,[70])}</div>`).join('')}</div>`
+    +(p.desc===false?'':`<div class="rule rule--navy"></div>${slot('풀어 쓴 설명','tx-body',p.desc,3)}`)+(p.src?slot('출처','tx-micro',p.src,[70]):''),true);
+
 define('본문_카드_강조_수치행','강조','다크 바탕 + 항목 ··· 수치 행','card--navy on-navy',
   p=>`${label(p.label)}<div class="statrows">${many(p.rows,2).map(r=>`<div>${slot('수치 항목','tx-body',r.t,[70])}<i class="statrows__dots"></i>${slot('수치','tx-stat',r.n,[60])}</div>`).join('')}</div>${slot('지표 설명','tx-body',p.desc,2)}`,true);
 
