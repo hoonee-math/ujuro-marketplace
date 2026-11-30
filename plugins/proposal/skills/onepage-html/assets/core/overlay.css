@@ -15,6 +15,7 @@
   display:flex;flex-direction:column;gap:1pt;color:var(--c-ink)}
 .ov-tag>b{display:flex;align-items:center;font-size:var(--fs-body);color:var(--c-navy);white-space:nowrap}
 .ov-tag>span{color:var(--c-muted);white-space:nowrap}
+.ov-tag.ov-wrap>span{white-space:normal}   /* 폭(w)을 준 태그는 설명을 줄바꿈 */
 .ov-tag.ov-dark{background:rgba(14,27,51,.92);color:#fff}
 .ov-tag.ov-dark>b{color:#fff}
 .ov-tag.ov-dark>span{color:var(--c-on-navy)}
