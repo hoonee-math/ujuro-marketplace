@@ -29,10 +29,10 @@ const item = it => {
                        + (it.rows||[]).map(r=>`<div class="ov-panel__r">${txt(r.k)}${r.badge?`<em>${txt(r.v)}</em>`:txt(r.v)}</div>`).join('') + `</div></div>`;
     case 'band':  return `<div class="ov-band${anchor}"${P} style="${pos(it.x,it.y)};width:${it.w||40}%;padding-left:${it.inset||0}%;--c:${c}">`
                        + `<b>${it.n!==undefined?[].concat(it.n).map(n=>OP.step(n,it.flow)).join(''):''}${txt(it.title)}</b>${it.desc!==undefined?txt(it.desc):''}</div>`;
-    case 'chat':  return `<div class="ov-chat${String(it.me)==='left'?' ov-chat--me-left':''}${it.big?' ov-chat--big':''}${it.small?' ov-chat--small':''}${it.h?' ov-chat--fill':''}${anchor}"${P} style="${pos(it.x,it.y)};width:${it.w||28}%;${it.h?`height:${it.h}%;`:''}--c:${c}">`
+    case 'chat':  return `<div class="ov-chat${String(it.me)==='left'?' ov-chat--me-left':''}${it.big?' ov-chat--big':''}${it.small?(String(it.small)==='xs'?' ov-chat--xs':' ov-chat--small'):''}${it.h?' ov-chat--fill':''}${anchor}"${P} style="${pos(it.x,it.y)};width:${it.w||28}%;${it.h?`height:${it.h}%;`:''}--c:${c}">`
                        + (it.title!==undefined?`<b class="ov-chat__t">${txt(it.title)}</b>`:'')
-                       + (it.msgs||[]).map(m=>{ const ns=[].concat(m.n===undefined?[]:m.n);
-                           return `<div class="ov-chat__m ${String(m.side)==='me'?'is-me':'is-ai'}">${ns.map(n=>OP.step(n,m.flow||it.flow)).join('')}${txt(m.t)}</div>`; }).join('')
+                       + (it.msgs||[]).map(m=>{ if (m.sep!==undefined) return `<div class="ov-chat__sep">${txt(m.sep)}</div>`; const ns=[].concat(m.n===undefined?[]:m.n);
+                           return `<div class="ov-chat__m ${String(m.side)==='me'?'is-me':'is-ai'}${m.voice?' is-voice':''}">${ns.map(n=>OP.step(n,m.flow||it.flow)).join('')}${txt(m.t)}</div>`; }).join('')
                        + `</div>`;
     case 'inset': return `<figure class="ov-inset${anchor}"${P} style="${pos(it.x,it.y)};width:${it.w||25}%">`
                        + `${txt(it.title,'figcaption')}<img src="${esc(it.src)}" alt="${esc(it.title||'')}" style="aspect-ratio:${it.ratio||'4/3'}"></figure>`;
