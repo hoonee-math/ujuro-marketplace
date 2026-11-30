@@ -87,7 +87,7 @@ A4 가로 한 장짜리 제안서를 재사용 컴포넌트로 만든다.
 |---|---|---|
 | `ring` | 실물을 가리키는 원 | `x, y, r, flow` |
 | `dot` | 작은 점 | `x, y, flow` |
-| `line` | 선(점선 가능) | `from:[x,y], to:[x,y]` 또는 `points:[[x,y],…]`, `flow, dash` |
+| `line` | 선(점선 가능) | `from:[x,y], to:[x,y]` 또는 `points:[[x,y],…]`, `flow, dash, arrow`. 꺾임을 둥글게 `round`(%), 곡선 `curve:true` |
 | `tag` | 번호·제목·설명 상자 | `x, y, n, title, desc, flow, dark, w, anchor` |
 | `step` | 번호가 붙은 짧은 라벨 | `x, y, n, text, flow, anchor` |
 | `text` | 그림 위 글자 | `x, y, text, dark, anchor` |

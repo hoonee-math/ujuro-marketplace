@@ -26,7 +26,7 @@
 | `t` | 뜻 | 값 |
 |---|---|---|
 | `ring` · `dot` | 실물 표시 | `x, y, r(ring 만), flow` |
-| `line` | 선 | `from:[x,y], to:[x,y]` 또는 `points`, `flow, dash` |
+| `line` | 선 | `from:[x,y], to:[x,y]` 또는 `points`, `flow, dash, arrow`. 꺾이는 곳을 둥글게 `round`(%), 점들을 지나는 곡선 `curve:true` |
 | `tag` | 번호·제목·설명 상자 | `x, y, n, title, desc, flow, dark, w, anchor` |
 | `step` | 번호가 붙은 짧은 라벨 | `x, y, n, text, flow, anchor` |
 | `text` | 이미지 위 글자 | `x, y, text, dark, anchor` |

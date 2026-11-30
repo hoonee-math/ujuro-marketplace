@@ -6,7 +6,7 @@
 .pic>.ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;font-size:var(--fs-cell);line-height:var(--lh-tight)}
 .ov>*{position:absolute}
 .ov-lines{left:0;top:0;width:100%;height:100%;overflow:visible}
-.ov-lines polyline{fill:none;stroke:var(--c);stroke-width:1.6pt;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.ov-lines polyline,.ov-lines path{fill:none;stroke:var(--c);stroke-width:1.6pt;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .ov-lines .is-dash{stroke-dasharray:3pt 2.5pt}
 .ov-ring{aspect-ratio:1;transform:translate(-50%,-50%);border:2.4pt solid var(--c);border-radius:50%}
 .ov-dot{width:7pt;height:7pt;transform:translate(-50%,-50%);border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5pt #fff}

@@ -32,12 +32,28 @@ const item = it => {
     default: return '';
   }
 };
+/* 선의 길: 기본은 꺾은선. round 는 꺾이는 곳을 그만큼(%) 둥글게, curve 는 점들을 지나는 부드러운 곡선 */
+const pathD = (p, l) => {
+  if (l.curve && p.length > 2) {
+    let d = `M${p[0]}`;
+    for (let i=0;i<p.length-1;i++){ const p0=p[i-1]||p[i], p1=p[i], p2=p[i+1], p3=p[i+2]||p2;
+      d += ` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2}`; }
+    return d;
+  }
+  const r = +l.round || 0;
+  if (!r || p.length < 3) return 'M' + p.join(' L');
+  const unit = (x,y) => { const L=Math.hypot(x,y)||1; return [x/L,y/L,L]; };
+  let d = `M${p[0]}`;
+  for (let i=1;i<p.length-1;i++){ const a=p[i-1], b=p[i], c=p[i+1];
+    const [ux,uy,la]=unit(b[0]-a[0],b[1]-a[1]), [vx,vy,lc]=unit(c[0]-b[0],c[1]-b[1]), k=Math.min(r,la/2,lc/2);
+    d += ` L${b[0]-ux*k},${b[1]-uy*k} Q${b} ${b[0]+vx*k},${b[1]+vy*k}`; }
+  return d + ` L${p[p.length-1]}`;
+};
 /* 선은 SVG 한 장에 모은다. 이미지 % 좌표를 그대로 쓰고 굵기는 늘어나지 않게 한다 */
 const lines = ov => {
   const ls = ov.filter(it=>String(it.t)==='line'); if (!ls.length) return '';
-  return `<svg class="ov-lines" viewBox="0 0 100 100" preserveAspectRatio="none">${ls.map(l=>{
-    const pts = (l.points || [l.from, l.to]).map(p=>p.join(',')).join(' ');
-    return `<polyline points="${pts}" style="--c:${col(l.flow)}" class="${l.dash?'is-dash':''}"/>`;}).join('')}</svg>`
+  return `<svg class="ov-lines" viewBox="0 0 100 100" preserveAspectRatio="none">${ls.map(l=>
+    `<path d="${pathD(l.points || [l.from, l.to], l)}" style="--c:${col(l.flow)}" class="${l.dash?'is-dash':''}"/>`).join('')}</svg>`
     + ls.filter(l=>l.arrow).map(l=>{ const p=(l.points||[l.from,l.to]), a=p[p.length-2], b=p[p.length-1];   // 화살촉: 방향은 그린 뒤 맞춘다
       return `<i class="ov-head" data-d="${b[0]-a[0]},${b[1]-a[1]}" style="left:${b[0]}%;top:${b[1]}%;--c:${col(l.flow)}"></i>`; }).join('');
 };
