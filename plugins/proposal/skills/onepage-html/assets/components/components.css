@@ -219,6 +219,8 @@
 .roles__g{border:1pt solid var(--c-line);border-radius:var(--r-box);padding:var(--s2)}
 .roles__g.g-blue{border-color:#1A6FC4}.roles__g.g-navy{border-color:var(--c-navy)}
 .tone-blue-mid{background:#A4BFEA}.tone-navy-mid{background:#BCC4D3}   /* 묶음 안 칩: 이름표보다 옅고 기본 칩보다 진하게 */
+.roles__hand{display:flex;align-items:center;justify-content:center;gap:var(--s2);margin:calc(var(--s2) * -1) 0;font-size:var(--fs-micro);font-weight:700;color:var(--c-navy)}
+.roles__hand>i{width:0;height:0;border-left:5pt solid transparent;border-right:5pt solid transparent;border-top:6pt solid var(--c-navy)}
 .tone-blue{background:#1A6FC4;color:#fff}.tone-navy{background:var(--c-navy);color:#fff}
 /* 가로 칸 */
 .hcols{display:flex}
