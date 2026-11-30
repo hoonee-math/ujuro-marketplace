@@ -198,6 +198,7 @@
 .chip-k{flex:0 0 36pt;border-radius:var(--r-box);padding:0 var(--s1);text-align:center;font-size:var(--fs-cell);font-weight:700;color:var(--c-navy);line-height:1.45}
 .chip-k .slot{--sk:rgba(14,27,51,.25)}
 .tone-amber{background:#F6C445}.tone-warm{background:var(--c-tint-warm)}.tone-cool{background:#DCE4F2}.tone-good{background:var(--c-tint-good)}
+.tone-cool-strong{background:#BCCBE8}.tone-good-strong{background:#C8E3BA}   /* 흰 카드 위에서 칩을 더 또렷하게 */
 /* 강조 카드 안의 구분 칩 */
 .chiprows--navy{gap:var(--s2)}
 .chiprows--navy .chip-k{flex-basis:44pt}
